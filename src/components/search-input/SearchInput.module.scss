@@ -1,0 +1,14 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .trailingGroup {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    margin-right: -4px;
+  }
+
+  .submitBtn {
+    margin-right: -2px;
+  }
+}

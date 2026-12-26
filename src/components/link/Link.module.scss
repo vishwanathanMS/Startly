@@ -1,0 +1,42 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    font-family: $font-sans;
+    text-decoration: none;
+    text-underline-offset: 3px;
+    border-radius: $radius-xs;
+    transition: color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &[data-variant='default'] {
+      color: $text;
+    }
+    &[data-variant='muted'] {
+      color: $text-muted;
+      &:hover {
+        color: $text;
+      }
+    }
+    &[data-variant='accent'] {
+      color: $accent;
+    }
+    &[data-variant='subtle'] {
+      color: $text-subtle;
+      &:hover {
+        color: $text-muted;
+      }
+    }
+  }
+}

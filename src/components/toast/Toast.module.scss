@@ -1,0 +1,61 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .viewport {
+    position: fixed;
+    right: $space-4;
+    bottom: $space-4;
+    z-index: $z-toast;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    width: min(360px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+
+  .root {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-elevated;
+    color: $text;
+
+    &[data-tone='success'] {
+      border-color: color-mix(in oklch, #{$success} 45%, $border);
+    }
+    &[data-tone='warning'] {
+      border-color: color-mix(in oklch, #{$warning} 45%, $border);
+    }
+    &[data-tone='danger'] {
+      border-color: color-mix(in oklch, #{$danger} 45%, $border);
+    }
+  }
+
+  .body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .description {
+    margin-top: 2px;
+    font-size: $text-xs;
+    color: $text-muted;
+  }
+
+  .controls {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,96 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $z-modal;
+    background-color: $overlay-backdrop;
+    animation: startly-fade-in $duration-normal $ease-out;
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+
+  .positioner {
+    position: fixed;
+    inset: 0;
+    z-index: $z-modal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-4;
+    pointer-events: none;
+  }
+
+  .content {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    border: $border-width solid $border;
+    border-radius: $card-radius;
+    background-color: $bg-card;
+    color: $text;
+    outline: none;
+
+    &[data-size='sm'] {
+      max-width: 400px;
+    }
+    &[data-size='md'] {
+      max-width: 520px;
+    }
+    &[data-size='lg'] {
+      max-width: 640px;
+    }
+  }
+
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $space-3;
+    padding: $space-4 $space-6;
+    border-bottom: $border-width solid $border;
+  }
+
+  .title {
+    font-family: $font-display;
+    font-size: $text-xl;
+    font-weight: 600;
+    color: $text;
+    line-height: 1.25;
+  }
+
+  .description {
+    margin-top: $space-1;
+    font-size: $text-sm;
+    color: $text-muted;
+  }
+
+  .body {
+    flex: 1;
+    padding: $space-6;
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: $space-2;
+    padding: $space-4 $space-6;
+    border-top: $border-width solid $border;
+  }
+
+  @keyframes startly-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

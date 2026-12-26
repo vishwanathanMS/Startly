@@ -1,0 +1,32 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .page {
+    min-height: 100dvh;
+    background-color: $bg-page;
+    color: $text;
+  }
+
+  .main {
+    width: 100%;
+    padding: $space-6 $space-8 $space-12;
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+
+    @include below(md) {
+      padding: $space-4 $space-6 $space-8;
+    }
+
+    @include below(sm) {
+      padding: $space-4 $space-4 $space-8;
+      gap: $space-4;
+    }
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+  }
+}

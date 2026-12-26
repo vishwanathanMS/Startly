@@ -1,0 +1,126 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    &[data-orientation='vertical'] {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+
+  .list {
+    display: flex;
+    gap: $space-1;
+
+    &[data-orientation='horizontal'] {
+      flex-direction: row;
+      overflow-x: auto;
+    }
+
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    &[data-variant='underline'] {
+      &[data-orientation='horizontal'] {
+        border-bottom: $border-width solid $border;
+        gap: $space-4;
+      }
+      &[data-orientation='vertical'] {
+        border-right: $border-width solid $border;
+        padding-right: $space-3;
+      }
+    }
+
+    &[data-variant='pill'] {
+      padding: 3px;
+      border: $border-width solid $border;
+      border-radius: $radius-sm;
+      background-color: $bg-subtle;
+      width: fit-content;
+    }
+  }
+
+  .trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    border: $border-width solid transparent;
+    background: transparent;
+    color: $text-muted;
+    font-family: $font-sans;
+    font-size: $text-sm;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color $duration-fast $ease-out,
+      background-color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover:not(:disabled) {
+      color: $text;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &[data-variant='underline'] {
+      padding: $space-2 0;
+      border-radius: $radius-xs;
+
+      &[data-orientation='horizontal'] {
+        margin-bottom: -1px;
+        border-bottom: 2px solid transparent;
+
+        &[data-state='active'] {
+          color: $text;
+          border-bottom-color: $accent;
+        }
+      }
+
+      &[data-orientation='vertical'] {
+        padding-inline: $space-3;
+
+        &[data-state='active'] {
+          color: $accent;
+          background-color: $accent-subtle;
+        }
+      }
+    }
+
+    &[data-variant='pill'] {
+      height: 28px;
+      padding-inline: $space-3;
+      border-radius: calc(#{$radius-sm} - 2px);
+
+      &[data-state='active'] {
+        background-color: $bg-card;
+        border-color: $border;
+        color: $text;
+      }
+    }
+  }
+
+  .panel {
+    flex: 1;
+    min-width: 0;
+    outline: none;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

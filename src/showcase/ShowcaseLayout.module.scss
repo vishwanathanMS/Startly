@@ -1,0 +1,229 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .shell {
+    min-height: 100dvh;
+    background-color: $bg-page;
+    color: $text;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: $z-sticky;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-4;
+    padding: $space-3 $space-6;
+    border-bottom: $border-width solid $border;
+    background-color: $bg-card;
+
+    @include below(md) {
+      padding-inline: $space-4;
+    }
+  }
+
+  .headerLeft {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  .menuBtn {
+    display: none;
+
+    @include below(md) {
+      display: inline-flex;
+    }
+  }
+
+  .searchWrap {
+    flex: 1;
+    max-width: 380px;
+
+    @include below(sm) {
+      display: none;
+    }
+  }
+
+  .body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) 180px;
+    width: 100%;
+
+    &[data-collapsed] {
+      grid-template-columns: 56px minmax(0, 1fr) 180px;
+    }
+
+    @include below(xl) {
+      grid-template-columns: 240px minmax(0, 1fr);
+
+      &[data-collapsed] {
+        grid-template-columns: 56px minmax(0, 1fr);
+      }
+    }
+
+    @include below(md) {
+      grid-template-columns: minmax(0, 1fr);
+
+      &[data-collapsed] {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  .sidebar {
+    border-right: $border-width solid $border;
+    background-color: $bg-card;
+    padding: $space-4 $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    @include below(md) {
+      display: none;
+    }
+  }
+
+  .categoryGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .categoryLabel {
+    padding: $space-1 $space-2;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-muted;
+  }
+
+  .navLink {
+    display: block;
+    padding: $space-1 $space-2;
+    border-radius: $radius-xs;
+    font-size: $text-sm;
+    color: $text-muted;
+    text-decoration: none;
+    transition:
+      background-color $duration-fast $ease-out,
+      color $duration-fast $ease-out;
+
+    @include focus-ring;
+
+    &:hover {
+      background-color: $bg-hover;
+      color: $text;
+    }
+
+    &[data-active] {
+      background-color: $accent-subtle;
+      color: $accent;
+      font-weight: 500;
+    }
+  }
+
+  .content {
+    padding: $space-8;
+    min-width: 0;
+
+    @include below(sm) {
+      padding: $space-4;
+    }
+  }
+
+  .toc {
+    padding: $space-8 $space-4;
+    border-left: $border-width solid $border;
+
+    @include below(xl) {
+      display: none;
+    }
+  }
+
+  .tocTitle {
+    display: block;
+    margin-bottom: $space-2;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-muted;
+  }
+
+  .tocList {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-1;
+    font-size: $text-xs;
+    color: $text-muted;
+  }
+
+  .tocLink {
+    padding: $space-1 0;
+    border: 0;
+    background: transparent;
+    color: $text-muted;
+    font-family: $font-sans;
+    font-size: $text-xs;
+    text-align: left;
+    cursor: pointer;
+
+    @include focus-ring;
+
+    &:hover {
+      color: $text;
+    }
+  }
+
+  .tocMuted {
+    font-size: $text-xs;
+    color: $text-subtle;
+  }
+
+  .previewBox {
+    border: $border-width solid $border;
+    border-radius: $card-radius;
+    overflow: hidden;
+    background-color: $bg-card;
+  }
+
+  .previewToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-2;
+    padding: $space-2 $space-3;
+    border-bottom: $border-width solid $border;
+    background-color: $bg-subtle;
+  }
+
+  .previewStage {
+    padding: $space-6;
+    margin-inline: auto;
+    transition: max-width $duration-normal $ease-out;
+
+    &[data-constrained] {
+      border-inline: $border-width dashed $border;
+    }
+  }
+
+  .a11yList {
+    margin: 0;
+    padding-left: $space-4;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    font-size: $text-sm;
+    color: $text-muted;
+    line-height: $leading-relaxed;
+  }
+}

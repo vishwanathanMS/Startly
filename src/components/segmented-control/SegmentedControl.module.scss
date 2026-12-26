@@ -1,0 +1,69 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .root {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-subtle;
+
+    &[data-disabled] {
+      opacity: 0.55;
+    }
+  }
+
+  .item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-1;
+    border: $border-width solid transparent;
+    border-radius: calc(#{$radius-sm} - 2px);
+    background-color: transparent;
+    color: $text-muted;
+    font-family: $font-sans;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color $duration-fast $ease-out,
+      color $duration-fast $ease-out,
+      border-color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &[data-size='sm'] {
+      height: 24px;
+      padding-inline: $space-2;
+      font-size: $text-xs;
+    }
+
+    &[data-size='md'] {
+      height: 28px;
+      padding-inline: $space-3;
+      font-size: $text-sm;
+    }
+
+    &:hover:not(:disabled):not([data-state='checked']) {
+      color: $text;
+      background-color: $bg-hover;
+    }
+
+    &[data-state='checked'] {
+      background-color: $bg-card;
+      border-color: $border;
+      color: $text;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+}

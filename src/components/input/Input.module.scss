@@ -1,0 +1,79 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .wrapper {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    width: 100%;
+    padding-inline: $space-3;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-card;
+    color: $text;
+    transition:
+      border-color $duration-fast $ease-out,
+      background-color $duration-fast $ease-out;
+
+    &[data-size='sm'] {
+      height: $control-height-sm;
+      font-size: $text-sm;
+    }
+
+    &[data-size='md'] {
+      height: $control-height-md;
+      font-size: $text-base;
+    }
+
+    &:hover:not([data-disabled]) {
+      border-color: $border-strong;
+    }
+
+    &:focus-within {
+      outline: 2px solid $focus-ring;
+      outline-offset: 2px;
+      border-color: $focus-ring;
+    }
+
+    &[data-invalid] {
+      border-color: $danger;
+
+      &:focus-within {
+        outline-color: $danger;
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.55;
+      background-color: $bg-subtle;
+      cursor: not-allowed;
+    }
+  }
+
+  .input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: $text;
+    font-family: $font-sans;
+    outline: none;
+
+    &::placeholder {
+      color: $text-subtle;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .adornment {
+    display: inline-flex;
+    align-items: center;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+}

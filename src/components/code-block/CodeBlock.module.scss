@@ -1,0 +1,39 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .block {
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-subtle;
+    overflow: hidden;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    padding: $space-2 $space-3;
+    border-bottom: $border-width solid $border;
+    background-color: $bg-card;
+  }
+
+  .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    color: $text-muted;
+  }
+
+  .pre {
+    margin: 0;
+    padding: $space-3 $space-4;
+    overflow-x: auto;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    line-height: $leading-relaxed;
+    color: $text;
+  }
+}

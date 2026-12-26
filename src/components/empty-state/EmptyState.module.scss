@@ -1,0 +1,54 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+    padding: $space-12 $space-6;
+    text-align: center;
+    border: $border-width dashed $border-strong;
+    border-radius: $card-radius;
+    background-color: $bg-card;
+
+    &[data-compact] {
+      padding: $space-6 $space-4;
+      border-style: solid;
+      border-color: $border;
+      background-color: $bg-subtle;
+    }
+  }
+
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $text-muted;
+  }
+
+  .title {
+    font-family: $font-display;
+    font-size: $text-xl;
+    font-weight: 600;
+    color: $text;
+    line-height: 1.25;
+
+    [data-compact] & {
+      font-family: $font-sans;
+      font-size: $text-base;
+    }
+  }
+
+  .description {
+    max-width: 420px;
+    font-size: $text-sm;
+    color: $text-muted;
+    line-height: $leading-normal;
+  }
+
+  .action {
+    margin-top: $space-2;
+  }
+}

@@ -1,0 +1,40 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+
+    &[data-orientation='horizontal'] {
+      width: 100%;
+
+      &::before,
+      &::after {
+        content: '';
+        flex: 1;
+        height: $border-width;
+        background-color: $border;
+      }
+
+      &:not([data-has-label])::after {
+        display: none;
+      }
+    }
+
+    &[data-orientation='vertical'] {
+      width: $border-width;
+      align-self: stretch;
+      background-color: $border;
+    }
+  }
+
+  .label {
+    font-family: $font-mono;
+    font-size: $text-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-muted;
+    white-space: nowrap;
+  }
+}

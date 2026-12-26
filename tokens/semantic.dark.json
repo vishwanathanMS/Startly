@@ -1,0 +1,42 @@
+{
+  "bg": {
+    "page": { "$type": "color", "$value": "{palette.slate.950}" },
+    "card": { "$type": "color", "$value": "{palette.slate.925}" },
+    "subtle": { "$type": "color", "$value": "{palette.slate.900}" },
+    "elevated": { "$type": "color", "$value": "{palette.slate.900}" },
+    "hover": { "$type": "color", "$value": "{palette.slate.875}" },
+    "active": { "$type": "color", "$value": "{palette.slate.800}" }
+  },
+  "border": {
+    "default": { "$type": "color", "$value": "{palette.slate.850}" },
+    "strong": { "$type": "color", "$value": "{palette.slate.700}" }
+  },
+  "text": {
+    "primary": { "$type": "color", "$value": "{palette.slate.300}" },
+    "muted": { "$type": "color", "$value": "{palette.slate.400}" },
+    "subtle": { "$type": "color", "$value": "{palette.slate.500}" }
+  },
+  "accent": {
+    "default": { "$type": "color", "$value": "{palette.cobalt.400}" },
+    "hover": { "$type": "color", "$value": "color-mix(in oklch, var(--accent), white 14%)" },
+    "subtle": { "$type": "color", "$value": "color-mix(in oklch, var(--accent) 16%, var(--bg-card))" },
+    "on": { "$type": "color", "$value": "{palette.slate.950}" }
+  },
+  "live": { "$type": "color", "$value": "{palette.red.400}" },
+  "success": {
+    "default": { "$type": "color", "$value": "{palette.green.400}" },
+    "subtle": { "$type": "color", "$value": "color-mix(in oklch, var(--success) 16%, var(--bg-card))" }
+  },
+  "warning": {
+    "default": { "$type": "color", "$value": "{palette.amber.400}" },
+    "subtle": { "$type": "color", "$value": "color-mix(in oklch, var(--warning) 16%, var(--bg-card))" }
+  },
+  "danger": {
+    "default": { "$type": "color", "$value": "{palette.red.400}" },
+    "hover": { "$type": "color", "$value": "color-mix(in oklch, var(--danger), white 12%)" },
+    "subtle": { "$type": "color", "$value": "color-mix(in oklch, var(--danger) 16%, var(--bg-card))" }
+  },
+  "focus-ring": { "$type": "color", "$value": "{palette.cobalt.400}" },
+  "overlay-backdrop": { "$type": "color", "$value": "rgba(5, 7, 12, 0.65)" },
+  "tour-backdrop": { "$type": "color", "$value": "rgba(5, 7, 12, 0.72)" }
+}

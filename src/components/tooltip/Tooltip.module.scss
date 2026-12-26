@@ -1,0 +1,52 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .positioner {
+    z-index: $z-tooltip;
+    pointer-events: none;
+  }
+
+  .content {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    max-width: 260px;
+    padding: $space-1 $space-2;
+    border-radius: $radius-xs;
+    background-color: $text;
+    color: $bg-card;
+    font-family: $font-sans;
+    font-size: $text-xs;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .shortcut {
+    font-family: $font-mono;
+    font-size: $text-xs;
+    opacity: 0.78;
+  }
+
+  .arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: $text;
+    transform: rotate(45deg);
+    pointer-events: none;
+
+    [data-placement^='top'] & {
+      bottom: -4px;
+    }
+    [data-placement^='bottom'] & {
+      top: -4px;
+    }
+    [data-placement^='left'] & {
+      right: -4px;
+    }
+    [data-placement^='right'] & {
+      left: -4px;
+    }
+  }
+}

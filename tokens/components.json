@@ -1,0 +1,19 @@
+{
+  "btn": {
+    "bg-primary": { "$type": "color", "$value": "var(--accent)" },
+    "bg-primary-hover": { "$type": "color", "$value": "var(--accent-hover)" },
+    "bg-danger": { "$type": "color", "$value": "var(--danger)" },
+    "bg-danger-hover": { "$type": "color", "$value": "var(--danger-hover)" },
+    "height-sm": { "$type": "dimension", "$value": "var(--control-height-sm)" },
+    "height-md": { "$type": "dimension", "$value": "var(--control-height-md)" }
+  },
+  "card": {
+    "bg": { "$type": "color", "$value": "var(--bg-card)" },
+    "border": { "$type": "color", "$value": "var(--border)" },
+    "radius": { "$type": "dimension", "$value": "var(--radius-card)" },
+    "padding": { "$type": "dimension", "$value": "var(--card-pad)" }
+  },
+  "tour": {
+    "layer": { "$type": "number", "$value": "var(--z-tour)" }
+  }
+}

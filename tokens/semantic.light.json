@@ -1,0 +1,42 @@
+{
+  "bg": {
+    "page": { "$type": "color", "$value": "{palette.gray.50}" },
+    "card": { "$type": "color", "$value": "{palette.white}" },
+    "subtle": { "$type": "color", "$value": "{palette.gray.100}" },
+    "elevated": { "$type": "color", "$value": "{palette.white}" },
+    "hover": { "$type": "color", "$value": "{palette.gray.150}" },
+    "active": { "$type": "color", "$value": "{palette.gray.200}" }
+  },
+  "border": {
+    "default": { "$type": "color", "$value": "{palette.gray.300}" },
+    "strong": { "$type": "color", "$value": "{palette.gray.400}" }
+  },
+  "text": {
+    "primary": { "$type": "color", "$value": "{palette.gray.950}" },
+    "muted": { "$type": "color", "$value": "{palette.gray.600}" },
+    "subtle": { "$type": "color", "$value": "{palette.gray.500}" }
+  },
+  "accent": {
+    "default": { "$type": "color", "$value": "{palette.cobalt.900}" },
+    "hover": { "$type": "color", "$value": "color-mix(in oklch, var(--accent), black 14%)" },
+    "subtle": { "$type": "color", "$value": "color-mix(in oklch, var(--accent) 10%, var(--bg-card))" },
+    "on": { "$type": "color", "$value": "{palette.white}" }
+  },
+  "live": { "$type": "color", "$value": "{palette.red.600}" },
+  "success": {
+    "default": { "$type": "color", "$value": "{palette.green.700}" },
+    "subtle": { "$type": "color", "$value": "color-mix(in oklch, var(--success) 10%, var(--bg-card))" }
+  },
+  "warning": {
+    "default": { "$type": "color", "$value": "{palette.amber.700}" },
+    "subtle": { "$type": "color", "$value": "color-mix(in oklch, var(--warning) 12%, var(--bg-card))" }
+  },
+  "danger": {
+    "default": { "$type": "color", "$value": "{palette.red.700}" },
+    "hover": { "$type": "color", "$value": "color-mix(in oklch, var(--danger), black 12%)" },
+    "subtle": { "$type": "color", "$value": "color-mix(in oklch, var(--danger) 10%, var(--bg-card))" }
+  },
+  "focus-ring": { "$type": "color", "$value": "{palette.cobalt.900}" },
+  "overlay-backdrop": { "$type": "color", "$value": "rgba(17, 19, 24, 0.45)" },
+  "tour-backdrop": { "$type": "color", "$value": "rgba(17, 19, 24, 0.55)" }
+}

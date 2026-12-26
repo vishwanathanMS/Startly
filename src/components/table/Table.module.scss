@@ -1,0 +1,81 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .scrollWrap {
+    width: 100%;
+    overflow-x: auto;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-card;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: $font-sans;
+    font-size: $text-sm;
+    color: $text;
+    text-align: left;
+
+    &[data-striped] tbody tr:nth-child(even) {
+      background-color: $bg-subtle;
+    }
+
+    &[data-compact] th,
+    &[data-compact] td {
+      padding: $space-2 $space-3;
+    }
+  }
+
+  .caption {
+    padding: $space-3 $space-4;
+    font-size: $text-xs;
+    color: $text-muted;
+    text-align: left;
+    border-bottom: $border-width solid $border;
+  }
+
+  .head {
+    padding: $space-3 $space-4;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $text-muted;
+    border-bottom: $border-width solid $border;
+    background-color: $bg-subtle;
+    white-space: nowrap;
+
+    &[data-align='center'] {
+      text-align: center;
+    }
+    &[data-align='right'] {
+      text-align: right;
+    }
+  }
+
+  .row {
+    border-bottom: $border-width solid $border;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .cell {
+    padding: $space-3 $space-4;
+    vertical-align: top;
+
+    &[data-align='center'] {
+      text-align: center;
+    }
+    &[data-align='right'] {
+      text-align: right;
+    }
+    &[data-mono] {
+      font-family: $font-mono;
+      font-size: $text-xs;
+    }
+  }
+}

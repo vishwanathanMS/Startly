@@ -1,0 +1,50 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .textarea {
+    width: 100%;
+    min-height: 96px;
+    padding: $space-3;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-card;
+    color: $text;
+    font-family: $font-sans;
+    font-size: $text-base;
+    line-height: $leading-normal;
+    resize: vertical;
+    transition: border-color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &::placeholder {
+      color: $text-subtle;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: $border-strong;
+    }
+
+    &[data-mono] {
+      font-family: $font-mono;
+      font-size: $text-sm;
+    }
+
+    &[data-invalid] {
+      border-color: $danger;
+
+      &:focus-visible {
+        outline-color: $danger;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      background-color: $bg-subtle;
+      cursor: not-allowed;
+    }
+  }
+}

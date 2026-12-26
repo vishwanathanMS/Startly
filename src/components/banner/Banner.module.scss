@@ -1,0 +1,77 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .root {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-subtle;
+    color: $text;
+
+    &[data-tone='info'] {
+      background-color: $accent-subtle;
+      border-color: color-mix(in oklch, #{$accent} 30%, transparent);
+    }
+    &[data-tone='success'] {
+      background-color: $success-subtle;
+      border-color: color-mix(in oklch, #{$success} 30%, transparent);
+    }
+    &[data-tone='warning'] {
+      background-color: $warning-subtle;
+      border-color: color-mix(in oklch, #{$warning} 30%, transparent);
+    }
+    &[data-tone='danger'] {
+      background-color: $danger-subtle;
+      border-color: color-mix(in oklch, #{$danger} 30%, transparent);
+    }
+  }
+
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+
+    [data-tone='info'] & {
+      color: $accent;
+    }
+    [data-tone='success'] & {
+      color: $success;
+    }
+    [data-tone='warning'] & {
+      color: $warning;
+    }
+    [data-tone='danger'] & {
+      color: $danger;
+    }
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .description {
+    font-size: $text-xs;
+    color: $text-muted;
+    line-height: 1.45;
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,67 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .root {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    width: 100%;
+  }
+
+  .track {
+    flex: 1;
+    height: 6px;
+    border-radius: $radius-pill;
+    background-color: $bg-subtle;
+    border: $border-width solid $border;
+    overflow: hidden;
+  }
+
+  .fill {
+    height: 100%;
+    border-radius: $radius-pill;
+    background-color: $accent;
+    transition: width $duration-normal $ease-out;
+
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &[data-tone='success'] {
+      background-color: $success;
+    }
+    &[data-tone='warning'] {
+      background-color: $warning;
+    }
+    &[data-tone='danger'] {
+      background-color: $danger;
+    }
+
+    &[data-indeterminate] {
+      width: 40%;
+      animation: startly-progress-slide 1.2s ease-in-out infinite;
+
+      @include reduced-motion {
+        animation: none;
+      }
+    }
+  }
+
+  .value {
+    font-family: $font-mono;
+    font-variant-numeric: tabular-nums;
+    font-size: $text-xs;
+    color: $text-muted;
+    min-width: 34px;
+    text-align: right;
+  }
+
+  @keyframes startly-progress-slide {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(250%);
+    }
+  }
+}

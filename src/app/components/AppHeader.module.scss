@@ -1,0 +1,57 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    width: 100%;
+    padding: $space-4 $space-8;
+
+    @include below(md) {
+      padding: $space-4 $space-6;
+    }
+
+    @include below(sm) {
+      padding: $space-3 $space-4;
+    }
+  }
+
+  .logo {
+    font-family: $font-display;
+    font-size: $text-xl;
+    font-weight: 600;
+    color: $text;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    border-radius: $radius-xs;
+
+    @include focus-ring;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  .clockPill {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    height: 30px;
+    padding-inline: $space-3;
+    border: $border-width solid $border;
+    border-radius: $radius-pill;
+    background-color: $bg-card;
+    font-family: $font-mono;
+    font-variant-numeric: tabular-nums;
+    font-size: $text-xs;
+    color: $text;
+
+    @include below(sm) {
+      display: none;
+    }
+  }
+}

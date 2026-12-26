@@ -1,0 +1,136 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    min-width: 0;
+    padding: $space-3;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-card;
+    color: $text;
+    text-decoration: none;
+    transition:
+      border-color $duration-fast $ease-out,
+      background-color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover {
+      background-color: $bg-hover;
+      border-color: $border-strong;
+    }
+  }
+
+  .addTile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    width: 100%;
+    min-height: 62px;
+    padding: $space-3;
+    border: $border-width dashed $border-strong;
+    border-radius: $radius-sm;
+    background-color: transparent;
+    color: $text-muted;
+    font-family: $font-sans;
+    font-size: $text-sm;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color $duration-fast $ease-out,
+      background-color $duration-fast $ease-out,
+      color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover {
+      background-color: $bg-subtle;
+      border-color: $accent;
+      color: $text;
+    }
+  }
+
+  .anchor {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    flex: 1;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+    border-radius: $radius-xs;
+
+    @include focus-ring;
+  }
+
+  .iconBox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-subtle;
+    color: $text;
+    font-size: $text-base;
+    font-weight: 600;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .name {
+    font-family: $font-sans;
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $text;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .domain {
+    font-family: $font-mono;
+    font-size: $text-xs;
+    color: $text-muted;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .menuSlot {
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity $duration-fast $ease-out;
+
+    .tile:hover &,
+    .tile:focus-within & {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,85 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .wrapper {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: $space-3;
+
+    &[data-disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 20px;
+    padding: 2px;
+    border: $border-width solid $border-strong;
+    border-radius: $radius-pill;
+    background-color: $bg-subtle;
+    cursor: pointer;
+    transition:
+      background-color $duration-fast $ease-out,
+      border-color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &[data-state='checked'] {
+      background-color: $accent;
+      border-color: $accent;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: $radius-pill;
+    background-color: $bg-card;
+    border: $border-width solid $border;
+    transform: translateX(0);
+    transition: transform $duration-fast $ease-out;
+
+    @include reduced-motion {
+      transition: none;
+    }
+
+    [data-state='checked'] > & {
+      transform: translateX(16px);
+      border-color: transparent;
+    }
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .label {
+    font-family: $font-sans;
+    font-size: $text-base;
+    font-weight: 500;
+    color: $text;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+
+  .description {
+    font-size: $text-xs;
+    color: $text-muted;
+    line-height: 1.4;
+  }
+}

@@ -1,0 +1,136 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    width: 100%;
+    height: $control-height-md;
+    padding-inline: $space-3;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-card;
+    color: $text;
+    font-family: $font-sans;
+    font-size: $text-base;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: $border-strong;
+    }
+
+    &[data-invalid] {
+      border-color: $danger;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      background-color: $bg-subtle;
+      cursor: not-allowed;
+    }
+  }
+
+  .value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &[data-placeholder] {
+      color: $text-subtle;
+    }
+  }
+
+  .chevron {
+    color: $text-muted;
+    flex-shrink: 0;
+    transition: transform $duration-fast $ease-out;
+
+    [data-state='open'] & {
+      transform: rotate(180deg);
+    }
+  }
+
+  .positioner {
+    z-index: $z-dropdown;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: $space-1;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-elevated;
+  }
+
+  .searchWrap {
+    padding: $space-1;
+    border-bottom: $border-width solid $border;
+    margin-bottom: $space-1;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .groupLabel {
+    padding: $space-1 $space-2;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-muted;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    padding: $space-2 $space-3;
+    border-radius: $radius-xs;
+    font-family: $font-sans;
+    font-size: $text-sm;
+    color: $text;
+    cursor: pointer;
+    outline: none;
+
+    &:hover:not([data-disabled]),
+    &[data-highlighted]:not([data-disabled]) {
+      background-color: $bg-hover;
+    }
+
+    &[data-state='checked'] {
+      font-weight: 500;
+      color: $accent;
+    }
+
+    &[data-disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  .empty {
+    padding: $space-4;
+    text-align: center;
+    font-size: $text-sm;
+    color: $text-muted;
+  }
+}

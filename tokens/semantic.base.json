@@ -1,0 +1,54 @@
+{
+  "font": {
+    "display": { "$type": "fontFamily", "$value": "{rawFont.display}" },
+    "sans": { "$type": "fontFamily", "$value": "{rawFont.sans}" },
+    "mono": { "$type": "fontFamily", "$value": "{rawFont.mono}" }
+  },
+  "text-size": {
+    "xs": { "$type": "dimension", "$value": "11px" },
+    "sm": { "$type": "dimension", "$value": "12px" },
+    "base": { "$type": "dimension", "$value": "14px" },
+    "lg": { "$type": "dimension", "$value": "16px" },
+    "xl": { "$type": "dimension", "$value": "20px" },
+    "2xl": { "$type": "dimension", "$value": "28px" },
+    "3xl": { "$type": "dimension", "$value": "40px" }
+  },
+  "leading": {
+    "tight": { "$type": "number", "$value": "1.15" },
+    "normal": { "$type": "number", "$value": "1.5" },
+    "relaxed": { "$type": "number", "$value": "1.65" }
+  },
+  "space": {
+    "1": { "$type": "dimension", "$value": "{rawSpace.1}" },
+    "2": { "$type": "dimension", "$value": "{rawSpace.2}" },
+    "3": { "$type": "dimension", "$value": "{rawSpace.3}" },
+    "4": { "$type": "dimension", "$value": "{rawSpace.4}" },
+    "6": { "$type": "dimension", "$value": "{rawSpace.6}" },
+    "8": { "$type": "dimension", "$value": "{rawSpace.8}" },
+    "12": { "$type": "dimension", "$value": "{rawSpace.12}" }
+  },
+  "radius": {
+    "xs": { "$type": "dimension", "$value": "{rawRadius.xs}" },
+    "sm": { "$type": "dimension", "$value": "{rawRadius.sm}" },
+    "card": { "$type": "dimension", "$value": "{rawRadius.card}" },
+    "pill": { "$type": "dimension", "$value": "{rawRadius.pill}" }
+  },
+  "border-width": { "$type": "dimension", "$value": "1px" },
+  "duration": {
+    "fast": { "$type": "duration", "$value": "150ms" },
+    "normal": { "$type": "duration", "$value": "200ms" }
+  },
+  "ease": {
+    "out": { "$type": "cubicBezier", "$value": "cubic-bezier(0.16, 1, 0.3, 1)" }
+  },
+  "z": {
+    "base": { "$type": "number", "$value": "0" },
+    "sticky": { "$type": "number", "$value": "100" },
+    "dropdown": { "$type": "number", "$value": "200" },
+    "modal": { "$type": "number", "$value": "300" },
+    "popover": { "$type": "number", "$value": "350" },
+    "tooltip": { "$type": "number", "$value": "400" },
+    "tour": { "$type": "number", "$value": "500" },
+    "toast": { "$type": "number", "$value": "600" }
+  }
+}

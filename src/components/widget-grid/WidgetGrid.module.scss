@@ -1,0 +1,17 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .grid {
+    display: grid;
+    gap: $card-gap;
+    align-items: start;
+    width: 100%;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: $card-gap;
+    min-width: 0;
+  }
+}

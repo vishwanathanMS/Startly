@@ -1,0 +1,44 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    width: 100%;
+  }
+
+  .skeleton {
+    display: block;
+    background-color: $bg-subtle;
+    border-radius: $radius-xs;
+    animation: startly-skeleton-pulse 1.6s ease-in-out infinite;
+
+    @include reduced-motion {
+      animation: none;
+    }
+
+    &[data-shape='text'] {
+      height: 14px;
+      width: 100%;
+    }
+
+    &[data-shape='rect'] {
+      border-radius: $radius-sm;
+    }
+
+    &[data-shape='circle'] {
+      border-radius: $radius-pill;
+    }
+  }
+
+  @keyframes startly-skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+}

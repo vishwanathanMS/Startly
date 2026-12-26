@@ -1,0 +1,102 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-1;
+    border: $border-width solid transparent;
+    border-radius: $radius-pill;
+    font-family: $font-sans;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+
+    &[data-size='sm'] {
+      height: 20px;
+      padding-inline: $space-2;
+      font-size: $text-xs;
+    }
+
+    &[data-size='md'] {
+      height: 24px;
+      padding-inline: $space-3;
+      font-size: $text-sm;
+    }
+
+    // Subtle variant (default)
+    &[data-variant='subtle'] {
+      &[data-tone='neutral'] {
+        background-color: $bg-subtle;
+        color: $text-muted;
+        border-color: $border;
+      }
+      &[data-tone='accent'] {
+        background-color: $accent-subtle;
+        color: $accent;
+      }
+      &[data-tone='success'] {
+        background-color: $success-subtle;
+        color: $success;
+      }
+      &[data-tone='warning'] {
+        background-color: $warning-subtle;
+        color: $warning;
+      }
+      &[data-tone='danger'] {
+        background-color: $danger-subtle;
+        color: $danger;
+      }
+    }
+
+    // Outline variant
+    &[data-variant='outline'] {
+      background-color: transparent;
+      &[data-tone='neutral'] {
+        border-color: $border-strong;
+        color: $text-muted;
+      }
+      &[data-tone='accent'] {
+        border-color: $accent;
+        color: $accent;
+      }
+      &[data-tone='success'] {
+        border-color: $success;
+        color: $success;
+      }
+      &[data-tone='warning'] {
+        border-color: $warning;
+        color: $warning;
+      }
+      &[data-tone='danger'] {
+        border-color: $danger;
+        color: $danger;
+      }
+    }
+
+    // Solid variant
+    &[data-variant='solid'] {
+      &[data-tone='neutral'] {
+        background-color: $text;
+        color: $bg-card;
+      }
+      &[data-tone='accent'] {
+        background-color: $accent;
+        color: $accent-on;
+      }
+      &[data-tone='success'] {
+        background-color: $success;
+        color: $accent-on;
+      }
+      &[data-tone='warning'] {
+        background-color: $warning;
+        color: $accent-on;
+      }
+      &[data-tone='danger'] {
+        background-color: $danger;
+        color: $accent-on;
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $z-modal;
+    background-color: $overlay-backdrop;
+  }
+
+  .panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: $z-modal;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: $bg-card;
+    color: $text;
+    outline: none;
+    overflow-y: auto;
+
+    &[data-side='right'] {
+      right: 0;
+      border-left: $border-width solid $border;
+    }
+
+    &[data-side='left'] {
+      left: 0;
+      border-right: $border-width solid $border;
+    }
+
+    &[data-size='sm'] {
+      max-width: 360px;
+    }
+    &[data-size='md'] {
+      max-width: 460px;
+    }
+    &[data-size='lg'] {
+      max-width: 560px;
+    }
+  }
+
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $space-3;
+    padding: $space-4 $space-6;
+    border-bottom: $border-width solid $border;
+  }
+
+  .title {
+    font-family: $font-display;
+    font-size: $text-xl;
+    font-weight: 600;
+    color: $text;
+    line-height: 1.25;
+  }
+
+  .description {
+    margin-top: $space-1;
+    font-size: $text-sm;
+    color: $text-muted;
+  }
+
+  .body {
+    flex: 1;
+    padding: $space-6;
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: $space-2;
+    padding: $space-4 $space-6;
+    border-top: $border-width solid $border;
+  }
+}

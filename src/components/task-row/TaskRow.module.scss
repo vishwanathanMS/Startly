@@ -1,0 +1,54 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    padding: $space-2 $space-2;
+    border-radius: $radius-sm;
+    transition: background-color $duration-fast $ease-out;
+
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover,
+    &:focus-within {
+      background-color: $bg-subtle;
+    }
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .right {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    flex-shrink: 0;
+  }
+
+  .meta {
+    font-family: $font-mono;
+    font-size: $text-xs;
+    color: $text-muted;
+  }
+
+  .deleteBtn {
+    opacity: 0;
+    transition: opacity $duration-fast $ease-out;
+
+    .row:hover &,
+    .row:focus-within & {
+      opacity: 1;
+    }
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+}

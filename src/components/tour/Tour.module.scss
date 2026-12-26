@@ -1,0 +1,168 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $tour-layer;
+    background-color: $tour-backdrop;
+    pointer-events: auto;
+
+    &[data-has-spotlight] {
+      pointer-events: none;
+      background-color: transparent;
+    }
+  }
+
+  .spotlight {
+    position: fixed;
+    z-index: $tour-layer;
+    top: var(--spotlight-y, 0px);
+    left: var(--spotlight-x, 0px);
+    width: var(--spotlight-width, 0px);
+    height: var(--spotlight-height, 0px);
+    border-radius: $radius-sm;
+    box-shadow: 0 0 0 9999px $tour-backdrop;
+    outline: 2px solid $accent;
+    pointer-events: none;
+    transition:
+      top $duration-normal $ease-out,
+      left $duration-normal $ease-out,
+      width $duration-normal $ease-out,
+      height $duration-normal $ease-out;
+
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &[data-instant] {
+      transition: none;
+    }
+  }
+
+  .positioner {
+    z-index: calc(#{$tour-layer} + 1);
+    pointer-events: auto;
+
+    &[data-type='dialog'] {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: $space-4;
+      pointer-events: none;
+    }
+
+    &[data-type='floating'] {
+      position: fixed;
+      right: $space-6;
+      bottom: $space-6;
+    }
+
+    @include below(sm) {
+      &[data-type='tooltip'] {
+        position: fixed !important;
+        left: $space-2 !important;
+        right: $space-2 !important;
+        bottom: $space-2 !important;
+        top: auto !important;
+        transform: none !important;
+      }
+    }
+  }
+
+  .content {
+    pointer-events: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    width: min(360px, calc(100vw - 24px));
+    padding: $space-4 $space-4;
+    border: $border-width solid $border;
+    border-radius: $card-radius;
+    background-color: $bg-card;
+    color: $text;
+    outline: none;
+
+    &[data-type='dialog'] {
+      width: min(440px, calc(100vw - 32px));
+      padding: $space-6;
+    }
+  }
+
+  .headerRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+  }
+
+  .title {
+    font-family: $font-display;
+    font-size: $text-lg;
+    font-weight: 600;
+    color: $text;
+    line-height: 1.25;
+  }
+
+  .description {
+    font-family: $font-sans;
+    font-size: $text-sm;
+    color: $text-muted;
+    line-height: $leading-normal;
+  }
+
+  .progress {
+    font-family: $font-mono;
+    font-variant-numeric: tabular-nums;
+    font-size: $text-xs;
+    color: $text-muted;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: $space-2;
+    margin-top: $space-1;
+  }
+
+  .arrow {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+
+    @include below(sm) {
+      display: none;
+    }
+  }
+
+  .arrowTip {
+    display: block;
+    width: 10px;
+    height: 10px;
+    background-color: $bg-card;
+    border-top: $border-width solid $border;
+    border-left: $border-width solid $border;
+    transform: rotate(45deg);
+
+    [data-placement^='bottom'] & {
+      margin-top: -6px;
+    }
+    [data-placement^='top'] & {
+      margin-top: 6px;
+      transform: rotate(225deg);
+    }
+    [data-placement^='left'] & {
+      margin-left: 6px;
+      transform: rotate(135deg);
+    }
+    [data-placement^='right'] & {
+      margin-left: -6px;
+      transform: rotate(315deg);
+    }
+  }
+}

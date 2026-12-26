@@ -1,0 +1,63 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    border: $border-width solid $card-border;
+    border-radius: $card-radius;
+    background-color: $card-bg;
+    color: $text;
+    transition:
+      border-color $duration-normal $ease-out,
+      outline-color $duration-normal $ease-out;
+
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &[data-variant='subtle'] {
+      background-color: $bg-subtle;
+    }
+
+    &[data-variant='dashed'] {
+      background-color: transparent;
+      border-style: dashed;
+      border-color: $border-strong;
+    }
+
+    &[data-padding='none'] {
+      padding: 0;
+    }
+    &[data-padding='sm'] {
+      padding: $space-3;
+    }
+    &[data-padding='md'] {
+      padding: $card-padding;
+    }
+    &[data-padding='lg'] {
+      padding: $space-6;
+    }
+
+    &[data-highlighted] {
+      outline: 2px solid $accent;
+      outline-offset: 2px;
+      border-color: $accent;
+    }
+  }
+
+  .header {
+    padding-bottom: $space-3;
+  }
+
+  .body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .footer {
+    padding-top: $space-3;
+    border-top: $border-width solid $border;
+    margin-top: $space-3;
+  }
+}

@@ -1,0 +1,119 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $z-modal;
+    background-color: $overlay-backdrop;
+  }
+
+  .positioner {
+    position: fixed;
+    inset: 0;
+    z-index: $z-modal;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12vh $space-4 $space-4;
+    pointer-events: none;
+  }
+
+  .content {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 560px;
+    max-height: 70dvh;
+    overflow: hidden;
+    border: $border-width solid $border;
+    border-radius: $card-radius;
+    background-color: $bg-elevated;
+    color: $text;
+  }
+
+  .inputWrap {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    border-bottom: $border-width solid $border;
+  }
+
+  .input {
+    flex: 1;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: $text;
+    font-family: $font-sans;
+    font-size: $text-base;
+    outline: none;
+
+    &::placeholder {
+      color: $text-subtle;
+    }
+  }
+
+  .list {
+    flex: 1;
+    overflow-y: auto;
+    padding: $space-2;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: $space-2;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .heading {
+    padding: $space-1 $space-3;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-muted;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    padding: $space-2 $space-3;
+    border-radius: $radius-xs;
+    font-size: $text-sm;
+    color: $text;
+    cursor: pointer;
+
+    &[data-active] {
+      background-color: $accent-subtle;
+      color: $accent;
+    }
+
+    &[data-disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  .itemMain {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  .empty {
+    padding: $space-8 $space-4;
+    text-align: center;
+    font-size: $text-sm;
+    color: $text-muted;
+  }
+}

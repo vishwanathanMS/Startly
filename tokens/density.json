@@ -1,0 +1,16 @@
+{
+  "comfortable": {
+    "card-pad": { "$type": "dimension", "$value": "16px" },
+    "card-gap": { "$type": "dimension", "$value": "16px" },
+    "control-height-sm": { "$type": "dimension", "$value": "30px" },
+    "control-height-md": { "$type": "dimension", "$value": "36px" },
+    "row-gap": { "$type": "dimension", "$value": "8px" }
+  },
+  "compact": {
+    "card-pad": { "$type": "dimension", "$value": "12px" },
+    "card-gap": { "$type": "dimension", "$value": "12px" },
+    "control-height-sm": { "$type": "dimension", "$value": "26px" },
+    "control-height-md": { "$type": "dimension", "$value": "30px" },
+    "row-gap": { "$type": "dimension", "$value": "4px" }
+  }
+}

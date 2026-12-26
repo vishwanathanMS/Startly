@@ -1,0 +1,86 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .positioner {
+    z-index: $z-dropdown;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 180px;
+    padding: $space-1;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-elevated;
+    color: $text;
+    outline: none;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .label {
+    padding: $space-1 $space-2;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-muted;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    padding: $space-2 $space-3;
+    border-radius: $radius-xs;
+    font-family: $font-sans;
+    font-size: $text-sm;
+    color: $text;
+    cursor: pointer;
+    outline: none;
+
+    &:hover:not([data-disabled]),
+    &:focus:not([data-disabled]) {
+      background-color: $bg-hover;
+    }
+
+    &[data-tone='danger'] {
+      color: $danger;
+
+      &:hover:not([data-disabled]),
+      &:focus:not([data-disabled]) {
+        background-color: $danger-subtle;
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  .itemMain {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  .shortcut {
+    font-family: $font-mono;
+    font-size: $text-xs;
+    color: $text-muted;
+  }
+
+  .separator {
+    height: $border-width;
+    margin: $space-1 0;
+    background-color: $border;
+  }
+}

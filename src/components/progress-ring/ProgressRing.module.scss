@@ -1,0 +1,42 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .ring {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .svg {
+    transform: rotate(-90deg);
+  }
+
+  .track {
+    stroke: $border;
+  }
+
+  .arc {
+    stroke: $accent;
+    transition: stroke-dashoffset $duration-normal $ease-out;
+
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &[data-tone='success'] {
+      stroke: $success;
+    }
+    &[data-tone='warning'] {
+      stroke: $warning;
+    }
+  }
+
+  .center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

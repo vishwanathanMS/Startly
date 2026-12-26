@@ -1,0 +1,60 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .stack {
+    display: flex;
+
+    &[data-direction='column'] {
+      flex-direction: column;
+    }
+    &[data-direction='row'] {
+      flex-direction: row;
+    }
+    &[data-wrap] {
+      flex-wrap: wrap;
+    }
+    &[data-align='start'] {
+      align-items: flex-start;
+    }
+    &[data-align='center'] {
+      align-items: center;
+    }
+    &[data-align='end'] {
+      align-items: flex-end;
+    }
+    &[data-align='stretch'] {
+      align-items: stretch;
+    }
+    &[data-align='baseline'] {
+      align-items: baseline;
+    }
+    &[data-justify='start'] {
+      justify-content: flex-start;
+    }
+    &[data-justify='center'] {
+      justify-content: center;
+    }
+    &[data-justify='end'] {
+      justify-content: flex-end;
+    }
+    &[data-justify='between'] {
+      justify-content: space-between;
+    }
+  }
+
+  .grid {
+    display: grid;
+    align-items: start;
+  }
+
+  @each $step in (0, 1, 2, 3, 4, 6, 8, 12) {
+    .stack[data-gap='#{$step}'],
+    .grid[data-gap='#{$step}'] {
+      @if $step == 0 {
+        gap: 0;
+      } @else {
+        gap: var(--space-#{$step});
+      }
+    }
+  }
+}

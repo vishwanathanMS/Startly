@@ -1,0 +1,47 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .spinner {
+    display: inline-block;
+    flex-shrink: 0;
+    color: currentColor;
+    animation: startly-spin 0.8s linear infinite;
+
+    @include reduced-motion {
+      animation: startly-pulse-fade 1.4s ease-in-out infinite;
+    }
+
+    &[data-size='sm'] {
+      width: 14px;
+      height: 14px;
+    }
+    &[data-size='md'] {
+      width: 18px;
+      height: 18px;
+    }
+    &[data-size='lg'] {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .track {
+    opacity: 0.25;
+  }
+
+  @keyframes startly-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes startly-pulse-fade {
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}

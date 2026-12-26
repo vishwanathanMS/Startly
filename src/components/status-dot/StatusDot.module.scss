@@ -1,0 +1,65 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .dot {
+    display: inline-block;
+    border-radius: $radius-pill;
+    flex-shrink: 0;
+    position: relative;
+
+    &[data-size='sm'] {
+      width: 6px;
+      height: 6px;
+    }
+    &[data-size='md'] {
+      width: 8px;
+      height: 8px;
+    }
+
+    &[data-tone='live'] {
+      background-color: $live;
+    }
+    &[data-tone='success'] {
+      background-color: $success;
+    }
+    &[data-tone='warning'] {
+      background-color: $warning;
+    }
+    &[data-tone='danger'] {
+      background-color: $danger;
+    }
+    &[data-tone='neutral'] {
+      background-color: $text-subtle;
+    }
+    &[data-tone='accent'] {
+      background-color: $accent;
+    }
+
+    &[data-pulse]::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: $radius-pill;
+      background-color: inherit;
+      opacity: 0.4;
+      animation: startly-dot-pulse 1.8s ease-out infinite;
+
+      @include reduced-motion {
+        animation: none;
+        opacity: 0;
+      }
+    }
+  }
+
+  @keyframes startly-dot-pulse {
+    0% {
+      transform: scale(0.75);
+      opacity: 0.5;
+    }
+    70%,
+    100% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+}

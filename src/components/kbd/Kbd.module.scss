@@ -1,0 +1,38 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .group {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+  }
+
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: $font-mono;
+    font-weight: 500;
+    line-height: 1;
+    color: $text-muted;
+    background-color: $bg-subtle;
+    border: $border-width solid $border;
+    border-bottom-width: 2px;
+    border-radius: $radius-xs;
+    white-space: nowrap;
+
+    &[data-size='sm'] {
+      min-width: 20px;
+      height: 20px;
+      padding-inline: 5px;
+      font-size: $text-xs;
+    }
+
+    &[data-size='md'] {
+      min-width: 24px;
+      height: 24px;
+      padding-inline: 7px;
+      font-size: $text-sm;
+    }
+  }
+}

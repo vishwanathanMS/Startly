@@ -1,0 +1,53 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .positioner {
+    z-index: $z-popover;
+  }
+
+  .content {
+    position: relative;
+    min-width: 220px;
+    max-width: 340px;
+    padding: $space-4;
+    border: $border-width solid $border;
+    border-radius: $card-radius;
+    background-color: $bg-elevated;
+    color: $text;
+    outline: none;
+  }
+
+  .title {
+    margin-bottom: $space-2;
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $text;
+  }
+
+  .arrow {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: $bg-elevated;
+    border-top: $border-width solid $border;
+    border-left: $border-width solid $border;
+    transform: rotate(45deg);
+    pointer-events: none;
+
+    [data-placement^='bottom'] & {
+      top: -6px;
+    }
+    [data-placement^='top'] & {
+      bottom: -6px;
+      transform: rotate(225deg);
+    }
+    [data-placement^='left'] & {
+      right: -6px;
+      transform: rotate(135deg);
+    }
+    [data-placement^='right'] & {
+      left: -6px;
+      transform: rotate(315deg);
+    }
+  }
+}

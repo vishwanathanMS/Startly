@@ -1,0 +1,47 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    width: 100%;
+
+    &[data-disabled] {
+      opacity: 0.65;
+    }
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    font-family: $font-sans;
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $text;
+    line-height: 1.4;
+  }
+
+  .optional {
+    color: $text-muted;
+    font-weight: 400;
+  }
+
+  .required {
+    color: $danger;
+  }
+
+  .hint {
+    font-size: $text-xs;
+    color: $text-muted;
+    line-height: 1.4;
+  }
+
+  .error {
+    font-size: $text-xs;
+    color: $danger;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}

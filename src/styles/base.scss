@@ -1,0 +1,42 @@
+@use './index' as *;
+
+@layer base {
+  html {
+    background-color: $bg-page;
+    color: $text;
+    font-family: $font-sans;
+    font-size: $text-base;
+    line-height: $leading-normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color $duration-normal $ease-out,
+      color $duration-normal $ease-out;
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: $bg-page;
+    color: $text;
+  }
+
+  ::selection {
+    background-color: $accent-subtle;
+    color: $text;
+  }
+
+  :focus-visible {
+    outline: 2px solid $focus-ring;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    @include sr-only;
+  }
+}

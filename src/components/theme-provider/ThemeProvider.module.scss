@@ -1,0 +1,38 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .scoped {
+    background-color: $bg-page;
+    color: $text;
+    border-radius: $radius-card;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: $btn-height-md;
+    height: $btn-height-md;
+    padding: 0;
+    border: $border-width solid transparent;
+    border-radius: $radius-sm;
+    background-color: transparent;
+    color: $text;
+    cursor: pointer;
+    transition:
+      background-color $duration-fast $ease-out,
+      border-color $duration-fast $ease-out,
+      color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include touch-target;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover {
+      background-color: $bg-hover;
+      border-color: $border;
+    }
+  }
+}
