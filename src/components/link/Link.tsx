@@ -58,7 +58,6 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(
         'data-variant': variant,
         target: resolvedTarget,
         rel: resolvedRel,
-        // eslint-disable-next-line react-hooks/refs -- composing forwarded ref with child ref in asChild slot
         ref: mergeRefs(ref as React.Ref<unknown>, child.props.ref),
       });
     }

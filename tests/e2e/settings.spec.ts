@@ -47,6 +47,14 @@ test.describe('Settings drawer (all 6 tabs)', () => {
     const drawer = page.getByRole('dialog');
     await expect(drawer).toBeVisible();
 
+    const viewport = page.viewportSize()!;
+    const drawerBox = await drawer.boundingBox();
+    expect(drawerBox).not.toBeNull();
+    expect(drawerBox!.y).toBe(0);
+    expect(drawerBox!.height).toBe(viewport.height);
+    expect(drawerBox!.x + drawerBox!.width).toBe(viewport.width);
+    expect(await drawer.evaluate((el) => getComputedStyle(el).borderRadius)).toBe('0px');
+
     // Appearance: toggle density to compact
     await drawer.getByRole('tab', { name: 'Appearance' }).click();
     await drawer.getByRole('radio', { name: 'Compact' }).click();

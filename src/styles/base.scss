@@ -33,6 +33,41 @@
     outline: 2px solid $focus-ring;
     outline-offset: 2px;
   }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: $border-strong transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: $border-strong;
+    border: 2px solid transparent;
+    border-radius: $radius-pill;
+    background-clip: content-box;
+
+    &:hover {
+      background-color: $text-subtle;
+    }
+
+    &:active {
+      background-color: $text-muted;
+    }
+  }
+
+  ::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
 }
 
 @layer utilities {

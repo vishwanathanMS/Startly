@@ -45,4 +45,45 @@ describe('CommandPalette', () => {
     expect(onToggleTheme).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  it('compensates for scrollbar width while open and restores body styles on close', async () => {
+    const user = userEvent.setup();
+    const initialInnerWidth = window.innerWidth;
+    const initialClientWidth = document.documentElement.clientWidth;
+
+    Object.defineProperty(window, 'innerWidth', {
+      configurable: true,
+      writable: true,
+      value: 1280,
+    });
+    Object.defineProperty(document.documentElement, 'clientWidth', {
+      configurable: true,
+      writable: true,
+      value: 1265,
+    });
+
+    try {
+      const { unmount } = renderWithProviders(<PaletteHarness onToggleTheme={vi.fn()} />);
+      expect(document.body.style.overflow).toBe('hidden');
+      expect(document.body.style.paddingRight).toBe('15px');
+
+      await user.keyboard('{Escape}');
+      expect(document.body.style.overflow).toBe('');
+      expect(document.body.style.paddingRight).toBe('');
+      unmount();
+    } finally {
+      Object.defineProperty(window, 'innerWidth', {
+        configurable: true,
+        writable: true,
+        value: initialInnerWidth,
+      });
+      Object.defineProperty(document.documentElement, 'clientWidth', {
+        configurable: true,
+        writable: true,
+        value: initialClientWidth,
+      });
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+  });
 });

@@ -90,13 +90,20 @@ function SegmentedPreview() {
   );
 }
 
+const CITY_LABELS: Record<string, string> = {
+  'America/New_York': 'New York',
+  'Europe/London': 'London',
+  'Asia/Tokyo': 'Tokyo',
+  'Asia/Kolkata': 'Kolkata',
+};
+
 function SelectPreview() {
   const [city, setCity] = useState('America/New_York');
   return (
     <Stack gap={2} style={{ maxWidth: 280 }}>
       <Select.Root value={city} onChange={setCity} searchable>
         <Select.Trigger aria-label="Timezone">
-          <Select.Value placeholder="Choose a city…" />
+          <Select.Value placeholder="Choose a city…">{CITY_LABELS[city]}</Select.Value>
         </Select.Trigger>
         <Select.Portal>
           <Select.Positioner>

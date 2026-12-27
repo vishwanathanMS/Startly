@@ -107,7 +107,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) =>
       'aria-pressed': active,
       'aria-busy': loading || undefined,
       'aria-disabled': isDisabled || undefined,
-      // eslint-disable-next-line react-hooks/refs -- composing forwarded ref with child ref in asChild slot
       ref: mergeRefs(ref as React.Ref<unknown>, child.props.ref),
       onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
         if (isDisabled) {

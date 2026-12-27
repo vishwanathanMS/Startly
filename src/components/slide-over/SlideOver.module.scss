@@ -16,10 +16,18 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    height: 100dvh;
     background-color: $bg-card;
     color: $text;
     outline: none;
     overflow-y: auto;
+
+    // Override Modal.Content defaults (max-height, border, border-radius) regardless of CSS chunk order
+    &[data-side] {
+      max-height: none;
+      border: 0;
+      border-radius: 0;
+    }
 
     &[data-side='right'] {
       right: 0;

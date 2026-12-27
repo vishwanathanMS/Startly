@@ -12,6 +12,8 @@ import {
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/cn';
 import { mergeRefs } from '@/lib/mergeRefs';
+import { useScrollLock } from '@/hooks/useScrollLock';
+import { isTopOverlay, pushOverlay, removeOverlay } from '@/lib/overlayStack';
 import { fuzzyMatch } from '@/lib/fuzzy';
 import { Icon } from '@/components/icon';
 import { Kbd } from '@/components/kbd';
@@ -100,15 +102,17 @@ function CommandPaletteRoot({
     setVisibleCount(count);
   }, []);
 
+  useScrollLock(open);
+
   useEffect(() => {
     if (!open) return;
+    const overlayId = Symbol('command-palette');
+    pushOverlay(overlayId);
     prevFocusRef.current = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     inputRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && isTopOverlay(overlayId)) {
         event.preventDefault();
         setOpen(false);
       }
@@ -116,7 +120,7 @@ function CommandPaletteRoot({
     document.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      removeOverlay(overlayId);
       document.removeEventListener('keydown', onKeyDown);
       if (prevFocusRef.current?.isConnected) {
         prevFocusRef.current.focus();

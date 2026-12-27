@@ -27,4 +27,11 @@ export default defineConfig([
       'react-refresh/only-export-components': 'off',
     },
   },
+  {
+    files: ['src/components/button/Button.tsx', 'src/components/link/Link.tsx'],
+    rules: {
+      // asChild ref composition in cloneElement is flagged in react-hooks 7.0.x but resolved in newer versions
+      'react-hooks/refs': 'off',
+    },
+  },
 ]);

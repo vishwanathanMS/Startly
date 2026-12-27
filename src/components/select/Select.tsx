@@ -249,7 +249,7 @@ export interface SelectValueProps extends React.HTMLAttributes<HTMLSpanElement> 
 }
 
 const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(
-  ({ placeholder = 'Select…', className, ...rest }, ref) => {
+  ({ placeholder = 'Select…', className, children, ...rest }, ref) => {
     const ctx = useSelectContext();
     const hasValue = Boolean(ctx.value);
     return (
@@ -259,7 +259,7 @@ const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(
         data-placeholder={hasValue ? undefined : ''}
         {...rest}
       >
-        {hasValue ? (ctx.selectedLabel || ctx.value) : placeholder}
+        {hasValue ? (children ?? (ctx.selectedLabel || ctx.value)) : placeholder}
       </span>
     );
   },

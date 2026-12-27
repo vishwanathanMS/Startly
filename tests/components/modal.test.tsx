@@ -45,6 +45,125 @@ describe('Modal', () => {
     expect(trigger).toHaveFocus();
   });
 
+  it('compensates for scrollbar width while open to prevent layout shift and restores styles on close', async () => {
+    const user = userEvent.setup();
+    const initialInnerWidth = window.innerWidth;
+    const initialClientWidth = document.documentElement.clientWidth;
+
+    Object.defineProperty(window, 'innerWidth', {
+      configurable: true,
+      writable: true,
+      value: 1280,
+    });
+    Object.defineProperty(document.documentElement, 'clientWidth', {
+      configurable: true,
+      writable: true,
+      value: 1265,
+    });
+
+    try {
+      renderWithProviders(
+        <Modal.Root>
+          <Modal.Trigger asChild>
+            <Button>Open dialog</Button>
+          </Modal.Trigger>
+          <Modal.Portal>
+            <Modal.Backdrop />
+            <Modal.Content>
+              <Modal.Header>
+                <Modal.Title>No shift</Modal.Title>
+                <Modal.Description>Scrollbar width is compensated.</Modal.Description>
+              </Modal.Header>
+              <Modal.Footer>
+                <Modal.Close>Close</Modal.Close>
+              </Modal.Footer>
+            </Modal.Content>
+          </Modal.Portal>
+        </Modal.Root>,
+      );
+
+      expect(document.body.style.overflow).toBe('');
+      expect(document.body.style.paddingRight).toBe('');
+
+      await user.click(screen.getByRole('button', { name: 'Open dialog' }));
+      expect(document.body.style.overflow).toBe('hidden');
+      expect(document.body.style.paddingRight).toBe('15px');
+
+      await user.keyboard('{Escape}');
+      expect(document.body.style.overflow).toBe('');
+      expect(document.body.style.paddingRight).toBe('');
+    } finally {
+      Object.defineProperty(window, 'innerWidth', {
+        configurable: true,
+        writable: true,
+        value: initialInnerWidth,
+      });
+      Object.defineProperty(document.documentElement, 'clientWidth', {
+        configurable: true,
+        writable: true,
+        value: initialClientWidth,
+      });
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+  });
+
+  it('closes only the topmost modal on Escape when nested and keeps body locked until last closes', async () => {
+    const user = userEvent.setup();
+
+    renderWithProviders(
+      <Modal.Root>
+        <Modal.Trigger asChild>
+          <Button>Open parent</Button>
+        </Modal.Trigger>
+        <Modal.Portal>
+          <Modal.Backdrop />
+          <Modal.Content>
+            <Modal.Header>
+              <Modal.Title>Parent dialog</Modal.Title>
+              <Modal.Description>Holds a nested modal.</Modal.Description>
+            </Modal.Header>
+            <Modal.Body>
+              <Modal.Root>
+                <Modal.Trigger asChild>
+                  <Button>Open child</Button>
+                </Modal.Trigger>
+                <Modal.Portal>
+                  <Modal.Backdrop />
+                  <Modal.Content>
+                    <Modal.Header>
+                      <Modal.Title>Child dialog</Modal.Title>
+                      <Modal.Description>Topmost dialog.</Modal.Description>
+                    </Modal.Header>
+                    <Modal.Footer>
+                      <Modal.Close>Done</Modal.Close>
+                    </Modal.Footer>
+                  </Modal.Content>
+                </Modal.Portal>
+              </Modal.Root>
+            </Modal.Body>
+          </Modal.Content>
+        </Modal.Portal>
+      </Modal.Root>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Open parent' }));
+    expect(screen.getByRole('dialog', { name: 'Parent dialog' })).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('hidden');
+
+    await user.click(screen.getByRole('button', { name: 'Open child' }));
+    expect(screen.getByRole('dialog', { name: 'Child dialog' })).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog', { name: 'Child dialog' })).not.toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Parent dialog' })).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('hidden');
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog', { name: 'Parent dialog' })).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('');
+  });
+
   it('passes axe in light and dark themes', async () => {
     const ui = (
       <Modal.Root defaultOpen>
