@@ -5,7 +5,7 @@ const doc: ComponentDocMeta = {
   title: 'LinkTile',
   category: 'data',
   status: 'stable',
-  description: 'Pinned quick-link card tile with Lucide/emoji/initial icons and dashed add variant.',
+  description: 'Pinned quick-link card tile with site favicon, Lucide/emoji/initial fallback, and add variant.',
 };
 
 export default doc;

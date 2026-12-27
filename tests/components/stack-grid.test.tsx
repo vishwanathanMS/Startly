@@ -18,7 +18,7 @@ describe('SectionHeader', () => {
   });
 
   it('passes axe in light and dark themes', async () => {
-    const ui = <SectionHeader title="World clock" meta="3 cities" />;
+    const ui = <SectionHeader title="Quick tasks" meta="2 of 3 done" />;
     const light = renderWithProviders(ui, { theme: 'light' });
     expect(await axe(light.container)).toHaveNoViolations();
     light.unmount();

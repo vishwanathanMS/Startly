@@ -19,15 +19,48 @@
   }
 
   .logo {
-    font-family: $font-display;
-    font-size: $text-xl;
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
     color: $text;
     text-decoration: none;
-    letter-spacing: -0.02em;
     border-radius: $radius-xs;
+    padding: 2px 4px 2px 0;
+    transition:
+      opacity $duration-fast $ease-out,
+      transform $duration-fast $ease-out;
 
     @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover {
+      opacity: 0.92;
+      transform: translateY(-0.5px);
+    }
+  }
+
+  .logoSvg {
+    display: block;
+    height: 32px;
+    width: auto;
+    overflow: visible;
+  }
+
+  .wordmarkGroup {
+    color: $text;
+  }
+
+  .wordmarkText {
+    font-family: $font-sans;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    fill: currentColor;
+  }
+
+  .ySwash {
+    fill: currentColor;
   }
 
   .controls {

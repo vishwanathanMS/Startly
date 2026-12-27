@@ -17,26 +17,20 @@ export const WIDGET_REGISTRY: WidgetDefinition[] = [
   {
     id: 'links',
     title: 'Quick links',
-    description: 'Pinned shortcuts in a compact 2-column grid.',
-    weight: 3,
+    description: 'Pinned shortcuts in a compact grid.',
+    weight: 2,
   },
   {
     id: 'tasks',
     title: 'Quick tasks',
-    description: 'Lightweight daily checklist saved locally.',
-    weight: 3,
-  },
-  {
-    id: 'worldClock',
-    title: 'World clock',
-    description: 'Track up to 4 IANA timezones with zero API calls.',
-    weight: 1,
+    description: 'Lightweight daily checklist with reminders saved locally.',
+    weight: 2,
   },
   {
     id: 'today',
     title: 'Today summary',
     description: 'Completed tasks, focus total, and inline timer.',
-    weight: 1.5,
+    weight: 2,
   },
   {
     id: 'scratchpad',

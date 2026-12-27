@@ -19,6 +19,8 @@ export interface TaskRowProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   onDelete?: (taskId: string) => void;
   /** Indicates an optional slot for future Badge tags. */
   badges?: React.ReactNode;
+  /** Indicates an optional trailing action slot rendered before delete. */
+  actions?: React.ReactNode;
   /** Indicates an optional trailing monospace metadata slot. */
   meta?: React.ReactNode;
 }
@@ -27,7 +29,7 @@ export interface TaskRowProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
  * Interactive task list item combining Checkbox, strikethrough completion, and keyboard-reachable delete.
  */
 export const TaskRow = forwardRef<HTMLDivElement, TaskRowProps>(
-  ({ taskId, title, done, onToggle, onDelete, badges, meta, className, ...rest }, ref) => (
+  ({ taskId, title, done, onToggle, onDelete, badges, actions, meta, className, ...rest }, ref) => (
     <div
       ref={ref}
       className={cn(styles.row, className)}
@@ -42,10 +44,11 @@ export const TaskRow = forwardRef<HTMLDivElement, TaskRowProps>(
           strikethroughOnCheck
         />
       </div>
-      {badges || meta || onDelete ? (
+      {badges || actions || meta || onDelete ? (
         <div className={styles.right}>
           {badges}
           {meta ? <span className={styles.meta}>{meta}</span> : null}
+          {actions}
           {onDelete ? (
             <Button
               iconOnly

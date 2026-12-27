@@ -30,13 +30,13 @@ interface LinksState {
 }
 
 export const DEFAULT_LINKS: QuickLink[] = [
-  { id: 'gh', name: 'GitHub', url: 'https://github.com', icon: { kind: 'lucide', value: 'code' }, order: 0 },
-  { id: 'ln', name: 'Linear', url: 'https://linear.app', icon: { kind: 'lucide', value: 'layers' }, order: 1 },
-  { id: 'fg', name: 'Figma', url: 'https://figma.com', icon: { kind: 'lucide', value: 'palette' }, order: 2 },
-  { id: 'nt', name: 'Notion', url: 'https://notion.so', icon: { kind: 'lucide', value: 'file-text' }, order: 3 },
-  { id: 'mdn', name: 'MDN Docs', url: 'https://developer.mozilla.org', icon: { kind: 'lucide', value: 'book-open' }, order: 4 },
-  { id: 'hn', name: 'Hacker News', url: 'https://news.ycombinator.com', icon: { kind: 'lucide', value: 'terminal' }, order: 5 },
-  { id: 'cal', name: 'Calendar', url: 'https://calendar.google.com', icon: { kind: 'lucide', value: 'calendar' }, order: 6 },
+  { id: 'gh', name: 'GitHub', url: 'https://github.com', icon: { kind: 'favicon', value: 'code' }, order: 0 },
+  { id: 'ln', name: 'Linear', url: 'https://linear.app', icon: { kind: 'favicon', value: 'layers' }, order: 1 },
+  { id: 'fg', name: 'Figma', url: 'https://figma.com', icon: { kind: 'favicon', value: 'palette' }, order: 2 },
+  { id: 'nt', name: 'Notion', url: 'https://notion.so', icon: { kind: 'favicon', value: 'file-text' }, order: 3 },
+  { id: 'mdn', name: 'MDN Docs', url: 'https://developer.mozilla.org', icon: { kind: 'favicon', value: 'book-open' }, order: 4 },
+  { id: 'hn', name: 'Hacker News', url: 'https://news.ycombinator.com', icon: { kind: 'favicon', value: 'terminal' }, order: 5 },
+  { id: 'cal', name: 'Calendar', url: 'https://calendar.google.com', icon: { kind: 'favicon', value: 'calendar' }, order: 6 },
 ];
 
 /** Persisted Zustand store for pinned QuickLinks shortcuts. */
@@ -78,8 +78,24 @@ export const useLinksStore = create<LinksState>()(
     }),
     {
       name: 'startly:v2:links',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => startlyStateStorage),
+      migrate: (persistedState: unknown) => {
+        if (!persistedState || typeof persistedState !== 'object') return persistedState as LinksState;
+        const state = persistedState as Partial<LinksState>;
+        const defaultIds = new Set(DEFAULT_LINKS.map((l) => l.id));
+        if (Array.isArray(state.links)) {
+          return {
+            ...state,
+            links: state.links.map((link) =>
+              defaultIds.has(link.id) && link.icon?.kind === 'lucide'
+                ? { ...link, icon: { kind: 'favicon', value: link.icon.value } }
+                : link,
+            ),
+          } as LinksState;
+        }
+        return persistedState as LinksState;
+      },
     },
   ),
 );

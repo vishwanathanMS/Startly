@@ -23,13 +23,19 @@ export interface WidgetGridProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Distributes any subset of optional widgets into balanced responsive columns
- * using weighted shortest-column placement (3 desktop / 2 tablet / 1 mobile).
+ * using weighted shortest-column placement (auto 1/2/3 columns so 4 widgets fill a balanced 2×2 grid).
  */
 export const WidgetGrid = forwardRef<HTMLDivElement, WidgetGridProps>(
   ({ items, emptyState, className, style, ...rest }, ref) => {
     const isDesktop = useMediaQuery('(min-width: 1024px)');
     const isTablet = useMediaQuery('(min-width: 640px)');
-    const columnCount = isDesktop ? 3 : isTablet ? 2 : 1;
+    const baseColumns = isDesktop ? 3 : isTablet ? 2 : 1;
+    const columnCount =
+      items.length <= 1
+        ? 1
+        : items.length === 2 || (items.length === 4 && isTablet)
+          ? 2
+          : Math.min(baseColumns, items.length);
 
     const columns = useMemo(() => {
       const buckets: WidgetGridItem[][] = Array.from({ length: columnCount }, () => []);

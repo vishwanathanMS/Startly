@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   Checkbox,
+  DateTimePicker,
   FormField,
   Input,
   SearchInput,
@@ -120,6 +121,18 @@ function SelectPreview() {
       </Select.Root>
       <Text size="xs" tone="muted">
         Selected zone: {city}
+      </Text>
+    </Stack>
+  );
+}
+
+function DateTimePickerPreview() {
+  const [value, setValue] = useState(() => new Date(2026, 11, 27, 19, 30));
+  return (
+    <Stack gap={2} style={{ maxWidth: 420 }}>
+      <DateTimePicker value={value} onChange={setValue} clockFormat="12h" />
+      <Text size="xs" tone="muted">
+        Selected: {value.toLocaleString()}
       </Text>
     </Stack>
   );
@@ -250,6 +263,18 @@ export const formPreviews: Record<string, ComponentPreviewEntry> = {
     a11y: [
       'Exposes `aria-haspopup="listbox"`, `aria-expanded`, `role="listbox"`, and `role="option"`.',
       'Supports ArrowUp/ArrowDown, Home/End, Enter/Space selection, and Escape dismissal without closing parent popovers.',
+    ],
+  },
+  'date-time-picker': {
+    render: () => <DateTimePickerPreview />,
+    code: `<DateTimePicker
+  value={date}
+  onChange={setDate}
+  clockFormat="12h"
+/>`,
+    a11y: [
+      'Side-by-side calendar and scrollable Hour / Minute / AM-PM columns with `aria-pressed` states.',
+      'Auto-scrolls selected hour and minute into view and stacks cleanly on narrow mobile viewports.',
     ],
   },
 };

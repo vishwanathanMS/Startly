@@ -10,7 +10,52 @@ describe('WidgetGrid', () => {
     expect(screen.getByText('No widgets turned on')).toBeInTheDocument();
   });
 
-  it('balances items into 3 columns on desktop via weighted shortest-column placement', () => {
+  it('balances 4 widgets into 2 balanced columns on desktop and rearranges as weights grow', () => {
+    const orig = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query.includes('1024px') || query.includes('640px'),
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    const { container, rerender } = renderWithProviders(
+      <WidgetGrid
+        items={[
+          { id: 'links', weight: 2.5, node: <div>Links</div> },
+          { id: 'tasks', weight: 2.9, node: <div>Tasks</div> },
+          { id: 'today', weight: 3.3, node: <div>Today</div> },
+          { id: 'pad', weight: 2.15, node: <div>Pad</div> },
+        ]}
+      />,
+    );
+
+    const grid = container.querySelector('[data-columns]');
+    expect(grid).toHaveAttribute('data-columns', '2');
+    expect(grid?.children[0]).toHaveTextContent('LinksToday');
+    expect(grid?.children[1]).toHaveTextContent('TasksPad');
+
+    // When Links grows taller than Tasks + Today, Pad moves under Links and Today under Tasks
+    rerender(
+      <WidgetGrid
+        items={[
+          { id: 'links', weight: 6, node: <div>Links</div> },
+          { id: 'tasks', weight: 2.5, node: <div>Tasks</div> },
+          { id: 'today', weight: 3.3, node: <div>Today</div> },
+          { id: 'pad', weight: 2.15, node: <div>Pad</div> },
+        ]}
+      />,
+    );
+    expect(grid?.children[0]).toHaveTextContent('Links');
+    expect(grid?.children[1]).toHaveTextContent('TasksTodayPad');
+
+    window.matchMedia = orig;
+  });
+
+  it('balances 5 items into 3 columns on desktop via weighted shortest-column placement', () => {
     const orig = window.matchMedia;
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({
       matches: query.includes('1024px') || query.includes('640px'),
@@ -25,19 +70,18 @@ describe('WidgetGrid', () => {
     const { container } = renderWithProviders(
       <WidgetGrid
         items={[
-          { id: 'links', weight: 3, node: <div>Links</div> },
-          { id: 'tasks', weight: 3, node: <div>Tasks</div> },
-          { id: 'clock', weight: 1, node: <div>Clock</div> },
-          { id: 'today', weight: 1.5, node: <div>Today</div> },
-          { id: 'pad', weight: 1.5, node: <div>Pad</div> },
+          { id: 'a', weight: 3, node: <div>A</div> },
+          { id: 'b', weight: 3, node: <div>B</div> },
+          { id: 'c', weight: 1, node: <div>C</div> },
+          { id: 'd', weight: 1.5, node: <div>D</div> },
+          { id: 'e', weight: 1.5, node: <div>E</div> },
         ]}
       />,
     );
 
     const grid = container.querySelector('[data-columns]');
     expect(grid).toHaveAttribute('data-columns', '3');
-    // Column 3 should hold Clock, Today, and Pad stacked (1 + 1.5 + 1.5 = 4)
-    expect(grid?.children[2]).toHaveTextContent('ClockTodayPad');
+    expect(grid?.children[2]).toHaveTextContent('CDE');
 
     window.matchMedia = orig;
   });

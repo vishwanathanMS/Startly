@@ -1,0 +1,238 @@
+@use '@/styles/index' as *;
+
+@layer components {
+  .root {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    border: $border-width solid $border;
+    border-radius: $radius-sm;
+    background-color: $bg-subtle;
+    color: $text;
+    overflow: hidden;
+
+    @include below(sm) {
+      flex-direction: column;
+    }
+  }
+
+  .calendarPane {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    flex: 1;
+    min-width: 232px;
+    padding: $space-3;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-1;
+  }
+
+  .monthLabel {
+    font-family: $font-sans;
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $text;
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .todayBtn {
+    border: 0;
+    background: transparent;
+    padding: 4px 6px;
+    border-radius: $radius-xs;
+    font-family: $font-sans;
+    font-size: $text-xs;
+    font-weight: 500;
+    color: $accent;
+    cursor: pointer;
+    transition: background-color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover {
+      background-color: $accent-subtle;
+    }
+  }
+
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    text-align: center;
+  }
+
+  .weekday {
+    font-family: $font-sans;
+    font-size: 11px;
+    font-weight: 500;
+    color: $text-muted;
+    padding-block: 2px;
+  }
+
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    border: $border-width solid transparent;
+    border-radius: $radius-pill;
+    background: transparent;
+    color: $text;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
+    font-size: $text-sm;
+    font-weight: 400;
+    cursor: pointer;
+    transition:
+      background-color $duration-fast $ease-out,
+      border-color $duration-fast $ease-out,
+      color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover:not(:disabled):not([data-selected]) {
+      background-color: $bg-hover;
+    }
+
+    &[data-outside] {
+      color: $text-subtle;
+    }
+
+    &[data-today]:not([data-selected]) {
+      border-color: $accent;
+      color: $accent;
+      font-weight: 500;
+    }
+
+    &[data-selected] {
+      background-color: $accent;
+      color: $accent-on;
+      font-weight: 500;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  .timePane {
+    display: flex;
+    align-items: stretch;
+    flex-shrink: 0;
+    border-left: $border-width solid $border;
+    background-color: $bg-card;
+    height: 244px;
+
+    @include below(sm) {
+      border-left: 0;
+      border-top: $border-width solid $border;
+      height: 148px;
+    }
+  }
+
+  .timeCol {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 54px;
+    padding: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: $border-strong;
+      border: 1px solid transparent;
+      border-radius: $radius-pill;
+      background-clip: content-box;
+
+      &:hover {
+        background-color: $text-subtle;
+      }
+
+      &:active {
+        background-color: $text-muted;
+      }
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: $border-strong transparent;
+    }
+
+    & + & {
+      border-left: $border-width solid $border;
+    }
+
+    @include below(sm) {
+      flex: 1;
+    }
+  }
+
+  .timeOption {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 30px;
+    border: 0;
+    border-radius: $radius-xs;
+    background: transparent;
+    color: $text;
+    font-family: $font-sans;
+    font-variant-numeric: tabular-nums;
+    font-size: $text-sm;
+    font-weight: 400;
+    cursor: pointer;
+    transition:
+      background-color $duration-fast $ease-out,
+      color $duration-fast $ease-out;
+
+    @include focus-ring;
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover:not([data-selected]) {
+      background-color: $bg-hover;
+    }
+
+    &[data-selected] {
+      background-color: $accent;
+      color: $accent-on;
+      font-weight: 500;
+    }
+  }
+}

@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useSettingsStore } from '@/stores/settings.store';
 import { useLinksStore } from '@/stores/links.store';
 import { useTasksStore } from '@/stores/tasks.store';
-import { useWorldClockStore } from '@/stores/worldClock.store';
 import { onEvent } from '@/lib/events';
 
 describe('Zustand stores', () => {
@@ -10,7 +9,6 @@ describe('Zustand stores', () => {
     useSettingsStore.getState().resetAll();
     useLinksStore.getState().seedDefaults();
     useTasksStore.getState().seedDefaults();
-    useWorldClockStore.getState().replaceAll([]);
   });
 
   it('toggles and reorders widgets without losing data', () => {
@@ -18,7 +16,7 @@ describe('Zustand stores', () => {
     expect(useSettingsStore.getState().widgets.find((w) => w.id === 'tasks')?.visible).toBe(false);
     expect(useTasksStore.getState().tasks.length).toBeGreaterThan(0);
 
-    useSettingsStore.getState().setWidgetOrder(['scratchpad', 'links', 'tasks', 'worldClock', 'today']);
+    useSettingsStore.getState().setWidgetOrder(['scratchpad', 'links', 'tasks', 'today']);
     expect(useSettingsStore.getState().widgets[0]?.id).toBe('scratchpad');
   });
 
@@ -38,14 +36,24 @@ describe('Zustand stores', () => {
     unsub();
   });
 
-  it('caps WorldClock at 4 unique IANA zones', () => {
-    const store = useWorldClockStore.getState();
-    store.addClock('America/New_York');
-    store.addClock('America/New_York');
-    store.addClock('Europe/London');
-    store.addClock('Asia/Tokyo');
-    store.addClock('Asia/Kolkata');
-    store.addClock('Australia/Sydney');
-    expect(useWorldClockStore.getState().clocks).toHaveLength(4);
+  it('sets, updates, marks reminded, and clears task reminders', () => {
+    const created = useTasksStore.getState().addTask('Pay bills', 1_700_000_000_000);
+    expect(created.reminderAt).toBe(1_700_000_000_000);
+
+    useTasksStore.getState().markTaskReminded(created.id, 1_700_000_005_000);
+    expect(
+      useTasksStore.getState().tasks.find((t) => t.id === created.id)?.remindedAt,
+    ).toBe(1_700_000_005_000);
+
+    // Updating reminder resets remindedAt so the new reminder can fire
+    useTasksStore.getState().setTaskReminder(created.id, 1_700_000_060_000);
+    const updated = useTasksStore.getState().tasks.find((t) => t.id === created.id);
+    expect(updated?.reminderAt).toBe(1_700_000_060_000);
+    expect(updated?.remindedAt).toBeUndefined();
+
+    useTasksStore.getState().setTaskReminder(created.id, undefined);
+    expect(
+      useTasksStore.getState().tasks.find((t) => t.id === created.id)?.reminderAt,
+    ).toBeUndefined();
   });
 });

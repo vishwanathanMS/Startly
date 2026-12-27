@@ -19,11 +19,11 @@ import {
 import type { ComponentPreviewEntry } from './types';
 
 function ReorderablePreview() {
-  const [order, setOrder] = useState(['links', 'tasks', 'clock']);
+  const [order, setOrder] = useState(['links', 'tasks', 'today']);
   const labels: Record<string, string> = {
     links: 'Quick links',
     tasks: 'Quick tasks',
-    clock: 'World clock',
+    today: 'Today summary',
   };
   return (
     <ReorderableList.Root order={order} onReorder={setOrder} aria-label="Demo widget order">
@@ -130,19 +130,19 @@ export const surfacePreviews: Record<string, ComponentPreviewEntry> = {
   'section-header': {
     render: () => (
       <SectionHeader
-        title="World clock"
-        meta="3/4"
+        title="Quick links"
+        meta="7 pinned"
         actions={
-          <Button iconOnly size="sm" variant="ghost" aria-label="Add city">
+          <Button iconOnly size="sm" variant="ghost" aria-label="Add shortcut">
             <Icon name="plus" size={14} />
           </Button>
         }
       />
     ),
     code: `<SectionHeader
-  title="World clock"
-  meta="3/4"
-  actions={<Button iconOnly size="sm" variant="ghost" aria-label="Add city"><Icon name="plus" size={14} /></Button>}
+  title="Quick links"
+  meta="7 pinned"
+  actions={<Button iconOnly size="sm" variant="ghost" aria-label="Add shortcut"><Icon name="plus" size={14} /></Button>}
 />`,
     a11y: ['Pairs concise heading text with tabular monospace metadata and keyboard-accessible action slots.'],
   },
@@ -176,7 +176,7 @@ export const surfacePreviews: Record<string, ComponentPreviewEntry> = {
         items={[
           { id: 'a', weight: 2, node: <Card.Root><Text size="sm" weight="medium">Quick links (w:2)</Text></Card.Root> },
           { id: 'b', weight: 1, node: <Card.Root><Text size="sm" weight="medium">Tasks (w:1)</Text></Card.Root> },
-          { id: 'c', weight: 1, node: <Card.Root><Text size="sm" weight="medium">Clock (w:1)</Text></Card.Root> },
+          { id: 'c', weight: 1, node: <Card.Root><Text size="sm" weight="medium">Today (w:1)</Text></Card.Root> },
           { id: 'd', weight: 1, node: <Card.Root><Text size="sm" weight="medium">Scratchpad (w:1)</Text></Card.Root> },
         ]}
       />

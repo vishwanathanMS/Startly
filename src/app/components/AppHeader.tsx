@@ -3,6 +3,7 @@ import { Button, Icon, StatusDot, ThemeToggle, Tooltip } from '@/components';
 import { useClock } from '@/hooks/useClock';
 import { formatTime } from '@/lib/time';
 import { useSettingsStore } from '@/stores/settings.store';
+import { StartlyLogo } from './StartlyLogo';
 import styles from './AppHeader.module.scss';
 
 function ClockPill() {
@@ -29,8 +30,8 @@ export function AppHeader({ onOpenSettings, settingsBtnRef }: AppHeaderProps) {
 
   return (
     <header className={styles.header}>
-      <RouterLink to="/" className={styles.logo}>
-        Startly
+      <RouterLink to="/" className={styles.logo} aria-label="Startly">
+        <StartlyLogo />
       </RouterLink>
       <div className={styles.controls}>
         {showClockPill ? <ClockPill /> : null}
