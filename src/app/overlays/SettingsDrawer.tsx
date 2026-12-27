@@ -26,7 +26,6 @@ import { PAGE_SECTIONS_META, WIDGET_REGISTRY } from '@/widgets/registry';
 import { useSettingsStore, type WidgetId } from '@/stores/settings.store';
 import { useLinksStore } from '@/stores/links.store';
 import { useTasksStore } from '@/stores/tasks.store';
-import { useWorldClockStore } from '@/stores/worldClock.store';
 import { useScratchpadStore } from '@/stores/scratchpad.store';
 import { useFocusStore } from '@/stores/focus.store';
 import type { SearchEngineId } from '@/lib/url';
@@ -69,7 +68,6 @@ export function SettingsDrawer({
   const settings = useSettingsStore();
   const linksStore = useLinksStore();
   const tasksStore = useTasksStore();
-  const clockStore = useWorldClockStore();
   const scratchpadStore = useScratchpadStore();
   const focusStore = useFocusStore();
   const { mode, setMode } = useTheme();
@@ -108,7 +106,6 @@ export function SettingsDrawer({
         },
         links: linksStore.links,
         tasks: tasksStore.tasks,
-        clocks: clockStore.clocks,
         scratchpad: { text: scratchpadStore.text, updatedAt: scratchpadStore.updatedAt },
       },
     };
@@ -132,7 +129,6 @@ export function SettingsDrawer({
           settings?: Record<string, unknown>;
           links?: unknown[];
           tasks?: unknown[];
-          clocks?: unknown[];
           scratchpad?: { text?: string };
         };
       };
@@ -171,7 +167,10 @@ export function SettingsDrawer({
           patch.focusMinutes = rawSettings.focusMinutes;
         }
         if (Array.isArray(rawSettings.widgets)) {
-          patch.widgets = rawSettings.widgets as typeof settings.widgets;
+          const validIds = new Set<WidgetId>(['links', 'tasks', 'today', 'scratchpad']);
+          patch.widgets = (rawSettings.widgets as typeof settings.widgets).filter((w) =>
+            validIds.has(w.id),
+          );
         }
         if (rawSettings.sections && typeof rawSettings.sections === 'object') {
           const sec = rawSettings.sections as Record<string, unknown>;
@@ -199,9 +198,6 @@ export function SettingsDrawer({
       if (Array.isArray(parsed.data.tasks)) {
         tasksStore.replaceAll(parsed.data.tasks as typeof tasksStore.tasks);
       }
-      if (Array.isArray(parsed.data.clocks)) {
-        clockStore.replaceAll(parsed.data.clocks as typeof clockStore.clocks);
-      }
       if (typeof parsed.data.scratchpad?.text === 'string') {
         scratchpadStore.setText(parsed.data.scratchpad.text);
       }
@@ -218,11 +214,6 @@ export function SettingsDrawer({
     settings.resetAll();
     linksStore.seedDefaults();
     tasksStore.seedDefaults();
-    clockStore.replaceAll([
-      { id: 'nyc', label: 'NYC', timeZone: 'America/New_York' },
-      { id: 'lon', label: 'LON', timeZone: 'Europe/London' },
-      { id: 'tyo', label: 'TYO', timeZone: 'Asia/Tokyo' },
-    ]);
     scratchpadStore.reset();
     focusStore.resetAll();
     setConfirmResetOpen(false);

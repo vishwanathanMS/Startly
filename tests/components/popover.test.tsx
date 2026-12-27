@@ -11,12 +11,12 @@ describe('Popover', () => {
     renderWithProviders(
       <Popover.Root>
         <Popover.Trigger asChild>
-          <Button>Add city</Button>
+          <Button>Set reminder</Button>
         </Popover.Trigger>
         <Popover.Portal>
           <Popover.Positioner offset={{ x: 0, y: 8 }}>
             <Popover.Content>
-              <Popover.Title>World clock</Popover.Title>
+              <Popover.Title>Task reminder</Popover.Title>
               <Popover.Close>Done</Popover.Close>
             </Popover.Content>
           </Popover.Positioner>
@@ -24,11 +24,11 @@ describe('Popover', () => {
       </Popover.Root>,
     );
 
-    const trigger = screen.getByRole('button', { name: 'Add city' });
+    const trigger = screen.getByRole('button', { name: 'Set reminder' });
     await user.click(trigger);
 
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('dialog', { name: 'World clock' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Task reminder' })).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

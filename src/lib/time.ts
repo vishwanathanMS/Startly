@@ -69,3 +69,33 @@ export function toLocalDateKey(timestamp: number): string {
     d.getDate(),
   ).padStart(2, '0')}`;
 }
+
+/**
+ * Formats a task reminder timestamp concisely relative to `now`.
+ */
+export function formatReminderLabel(
+  timestamp: number,
+  options: { now?: number; clock?: '12h' | '24h' } = {},
+): string {
+  const { now = Date.now(), clock = '12h' } = options;
+  const target = new Date(timestamp);
+  const timeLabel = formatTime(target, { clock });
+  const targetKey = toLocalDateKey(timestamp);
+  const todayKey = toLocalDateKey(now);
+
+  if (targetKey === todayKey) {
+    return `Today ${timeLabel}`;
+  }
+
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  if (targetKey === toLocalDateKey(tomorrow.getTime())) {
+    return `Tomorrow ${timeLabel}`;
+  }
+
+  const dateLabel = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+  }).format(target);
+  return `${dateLabel}, ${timeLabel}`;
+}

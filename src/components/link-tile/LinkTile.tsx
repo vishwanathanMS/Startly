@@ -1,14 +1,14 @@
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
 import { cn } from '@/lib/cn';
-import { getDomainLabel, normalizeUrl } from '@/lib/url';
+import { getFaviconUrl, normalizeUrl } from '@/lib/url';
 import { Icon, ICON_NAMES, type LucideIconName } from '@/components/icon';
 import styles from './LinkTile.module.scss';
 
 /** Indicates the icon definition rendered inside a LinkTile. */
 export interface LinkTileIcon {
-  /** Indicates whether the icon is a bundled Lucide icon or emoji character. */
-  kind: 'lucide' | 'emoji';
-  /** Indicates the icon name or emoji glyph (falls back to first letter). */
+  /** Indicates whether to try the site's favicon first, a bundled Lucide icon, or an emoji. */
+  kind: 'favicon' | 'lucide' | 'emoji';
+  /** Indicates the icon name or emoji glyph (also used as fallback when favicon fails). */
   value: string;
 }
 
@@ -28,18 +28,53 @@ export interface LinkTileProps extends React.HTMLAttributes<HTMLElement> {
   variant?: 'default' | 'add';
 }
 
-function renderTileGlyph(icon: LinkTileIcon, fallbackName: string): React.ReactNode {
-  if (icon.kind === 'emoji' && icon.value.trim()) {
-    return <span aria-hidden="true">{icon.value}</span>;
-  }
-  if (icon.kind === 'lucide' && ICON_NAMES.includes(icon.value as LucideIconName)) {
-    return <Icon name={icon.value as LucideIconName} size={16} />;
+function renderFallbackGlyph(value: string, fallbackName: string): React.ReactNode {
+  if (ICON_NAMES.includes(value as LucideIconName)) {
+    return <Icon name={value as LucideIconName} size={16} />;
   }
   return <span aria-hidden="true">{fallbackName.trim().charAt(0).toUpperCase() || '·'}</span>;
 }
 
+function TileGlyph({
+  icon,
+  url,
+  fallbackName,
+}: {
+  icon: LinkTileIcon;
+  url: string;
+  fallbackName: string;
+}) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+
+  if (icon.kind === 'emoji' && icon.value.trim()) {
+    return <span aria-hidden="true">{icon.value}</span>;
+  }
+
+  if (icon.kind === 'favicon') {
+    const faviconUrl = getFaviconUrl(url);
+    if (faviconUrl && failedSrc !== faviconUrl) {
+      return (
+        <img
+          src={faviconUrl}
+          alt=""
+          aria-hidden="true"
+          width={20}
+          height={20}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className={styles.favicon}
+          onError={() => setFailedSrc(faviconUrl)}
+        />
+      );
+    }
+  }
+
+  return renderFallbackGlyph(icon.value, fallbackName);
+}
+
 /**
- * Pinned quick-link tile supporting Lucide/emoji/initial icons without external favicon calls.
+ * Pinned quick-link tile showing site favicon first with bundled icon/emoji/initial fallback.
  */
 export const LinkTile = forwardRef<HTMLElement, LinkTileProps>(
   (
@@ -73,7 +108,6 @@ export const LinkTile = forwardRef<HTMLElement, LinkTileProps>(
     }
 
     const href = normalizeUrl(url);
-    const domain = getDomainLabel(url);
 
     return (
       <div
@@ -89,11 +123,10 @@ export const LinkTile = forwardRef<HTMLElement, LinkTileProps>(
           className={styles.anchor}
           onClick={onClick as React.MouseEventHandler<HTMLAnchorElement>}
         >
-          <span className={styles.iconBox}>{renderTileGlyph(icon, name)}</span>
-          <span className={styles.copy}>
-            <span className={styles.name}>{name}</span>
-            <span className={styles.domain}>{domain}</span>
+          <span className={styles.iconBox}>
+            <TileGlyph icon={icon} url={url} fallbackName={name} />
           </span>
+          <span className={styles.name}>{name}</span>
         </a>
         {menu ? <div className={styles.menuSlot}>{menu}</div> : null}
       </div>

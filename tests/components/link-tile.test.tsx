@@ -1,20 +1,20 @@
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { LinkTile } from '@/components/link-tile';
 import { renderWithProviders } from '../utils/renderWithProviders';
 
 describe('LinkTile', () => {
-  it('renders link with domain label, new-tab safety, emoji, and initial fallback', () => {
+  it('renders link without URL subtitle, tries site favicon first, and falls back on error', () => {
     const ref = createRef<HTMLElement>();
-    const { rerender } = renderWithProviders(
+    const { container, rerender } = renderWithProviders(
       <LinkTile
         ref={ref}
         name="GitHub"
         url="https://www.github.com/vishwanathanMS"
-        icon={{ kind: 'lucide', value: 'globe' }}
+        icon={{ kind: 'favicon', value: 'fallback-missing' }}
         openInNewTab
       />,
     );
@@ -22,7 +22,13 @@ describe('LinkTile', () => {
     const anchor = screen.getByRole('link', { name: /github/i });
     expect(anchor).toHaveAttribute('target', '_blank');
     expect(anchor).toHaveAttribute('rel', 'noopener noreferrer');
-    expect(screen.getByText('github.com')).toBeInTheDocument();
+    expect(screen.queryByText('github.com')).not.toBeInTheDocument();
+
+    const img = container.querySelector('img');
+    expect(img).toHaveAttribute('src', 'https://www.github.com/favicon.ico');
+
+    fireEvent.error(img!);
+    expect(screen.getByText('G')).toBeInTheDocument();
 
     rerender(
       <LinkTile

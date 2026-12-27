@@ -5,7 +5,7 @@ import type { SearchEngineId } from '@/lib/url';
 import type { ThemeMode } from '@/hooks/useTheme';
 
 /** Indicates supported home widget card identifiers. */
-export type WidgetId = 'links' | 'tasks' | 'worldClock' | 'today' | 'scratchpad';
+export type WidgetId = 'links' | 'tasks' | 'today' | 'scratchpad';
 
 /** Indicates per-widget visibility and ordering configuration. */
 export interface WidgetConfig {
@@ -45,7 +45,7 @@ export interface SettingsState {
   density: 'comfortable' | 'compact';
   /** Indicates default focus timer duration in minutes. */
   focusMinutes: 15 | 25 | 50;
-  /** Indicates visibility and ordering for all 5 widget cards. */
+  /** Indicates visibility and ordering for all 4 widget cards. */
   widgets: WidgetConfig[];
   /** Indicates visibility for optional page sections. */
   sections: SectionVisibility;
@@ -68,9 +68,8 @@ export interface SettingsState {
 export const DEFAULT_WIDGETS: WidgetConfig[] = [
   { id: 'links', visible: true, order: 0 },
   { id: 'tasks', visible: true, order: 1 },
-  { id: 'worldClock', visible: true, order: 2 },
-  { id: 'today', visible: true, order: 3 },
-  { id: 'scratchpad', visible: true, order: 4 },
+  { id: 'today', visible: true, order: 2 },
+  { id: 'scratchpad', visible: true, order: 3 },
 ];
 
 export const DEFAULT_SECTIONS: SectionVisibility = {
@@ -130,8 +129,23 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: 'startly:v2:settings',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => startlyStateStorage),
+      migrate: (persistedState: unknown) => {
+        if (!persistedState || typeof persistedState !== 'object') return persistedState as SettingsState;
+        const state = persistedState as Partial<SettingsState>;
+        if (Array.isArray(state.widgets)) {
+          const validIds = new Set<WidgetId>(['links', 'tasks', 'today', 'scratchpad']);
+          const filtered = state.widgets
+            .filter((w): w is WidgetConfig => Boolean(w) && validIds.has(w.id))
+            .map((w, idx) => ({ ...w, order: idx }));
+          return {
+            ...state,
+            widgets: filtered.length > 0 ? filtered : DEFAULT_WIDGETS.map((w) => ({ ...w })),
+          } as SettingsState;
+        }
+        return persistedState as SettingsState;
+      },
     },
   ),
 );

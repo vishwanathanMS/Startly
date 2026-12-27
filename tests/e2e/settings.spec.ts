@@ -19,9 +19,8 @@ async function seedOnboarded(page: import('@playwright/test').Page) {
           widgets: [
             { id: 'links', visible: true, order: 0 },
             { id: 'tasks', visible: true, order: 1 },
-            { id: 'worldClock', visible: true, order: 2 },
-            { id: 'today', visible: true, order: 3 },
-            { id: 'scratchpad', visible: true, order: 4 },
+            { id: 'today', visible: true, order: 2 },
+            { id: 'scratchpad', visible: true, order: 3 },
           ],
           sections: { greeting: true, search: true, clockPill: true },
           onboardingComplete: true,
@@ -68,9 +67,9 @@ test.describe('Settings drawer (all 6 tabs)', () => {
     await drawer.getByRole('tab', { name: 'About' }).click();
     await expect(drawer.getByRole('button', { name: 'Replay tour' })).toBeVisible();
 
-    // Widgets: turn all 5 widgets off -> empty state -> reset via confirmation Modal
+    // Widgets: turn all 4 widgets off -> empty state -> reset via confirmation Modal
     await drawer.getByRole('tab', { name: 'Widgets' }).click();
-    for (const label of ['Quick links', 'Quick tasks', 'World clock', 'Today summary', 'Scratchpad']) {
+    for (const label of ['Quick links', 'Quick tasks', 'Today summary', 'Scratchpad']) {
       await drawer.getByRole('switch', { name: new RegExp(label) }).click();
     }
     await drawer.getByRole('button', { name: 'Close settings' }).click();

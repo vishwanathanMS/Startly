@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  Badge,
   Button,
   Card,
   EmptyState,
@@ -13,7 +14,11 @@ import {
   TaskRow,
   useToast,
 } from '@/components';
+import { useClock } from '@/hooks/useClock';
+import { formatReminderLabel } from '@/lib/time';
+import { useSettingsStore } from '@/stores/settings.store';
 import { useTasksStore } from '@/stores/tasks.store';
+import { TaskReminderPopover } from './TaskReminderPopover';
 
 export interface QuickTasksWidgetProps {
   inputRef?: React.RefObject<HTMLInputElement | null>;
@@ -21,12 +26,22 @@ export interface QuickTasksWidgetProps {
 }
 
 /**
- * Daily tasks widget card supporting inline add, validation, toggle, delete, and Undo clear.
+ * Daily tasks widget card supporting inline add, validation, reminders, toggle, delete, and Undo clear.
  */
 export function QuickTasksWidget({ inputRef, highlighted }: QuickTasksWidgetProps) {
-  const { tasks, addTask, toggleTask, removeTask, clearCompleted, restoreCleared } =
-    useTasksStore();
+  const {
+    tasks,
+    addTask,
+    toggleTask,
+    setTaskReminder,
+    removeTask,
+    clearCompleted,
+    restoreCleared,
+  } = useTasksStore();
+  const clock = useSettingsStore((s) => s.clock);
+  const now = useClock('minute').getTime();
   const [title, setTitle] = useState('');
+  const [pendingReminder, setPendingReminder] = useState<number | undefined>(undefined);
   const [error, setError] = useState('');
   const toast = useToast();
 
@@ -38,8 +53,9 @@ export function QuickTasksWidget({ inputRef, highlighted }: QuickTasksWidgetProp
       setError('Enter a task title');
       return;
     }
-    addTask(title);
+    addTask(title, pendingReminder);
     setTitle('');
+    setPendingReminder(undefined);
     setError('');
   };
 
@@ -62,8 +78,8 @@ export function QuickTasksWidget({ inputRef, highlighted }: QuickTasksWidgetProp
         <Stack gap={3}>
           <form onSubmit={handleSubmit}>
             <FormField.Root invalid={Boolean(error)}>
-              <Stack direction="row" gap={2} align="start">
-                <div style={{ flex: 1 }}>
+              <Stack direction="row" gap={2} align="center">
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <Input
                     ref={inputRef}
                     data-tour="quick-tasks-input"
@@ -76,10 +92,33 @@ export function QuickTasksWidget({ inputRef, highlighted }: QuickTasksWidgetProp
                     }}
                   />
                 </div>
+                {title.trim() || pendingReminder !== undefined ? (
+                  <TaskReminderPopover
+                    taskTitle="new task"
+                    value={pendingReminder}
+                    onChange={setPendingReminder}
+                  />
+                ) : null}
                 <Button type="submit" variant="primary" leftIcon={<Icon name="plus" size={14} />}>
                   Add
                 </Button>
               </Stack>
+              {pendingReminder !== undefined ? (
+                <Stack direction="row" gap={2} align="center">
+                  <Badge tone="accent" size="sm">
+                    <Icon name="bell" size={14} />{' '}
+                    {formatReminderLabel(pendingReminder, { now, clock })}
+                  </Badge>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    aria-label="Clear pending reminder"
+                    onClick={() => setPendingReminder(undefined)}
+                  >
+                    Clear
+                  </Button>
+                </Stack>
+              ) : null}
               {error ? <FormField.Error>{error}</FormField.Error> : null}
             </FormField.Root>
           </form>
@@ -92,16 +131,37 @@ export function QuickTasksWidget({ inputRef, highlighted }: QuickTasksWidgetProp
             />
           ) : (
             <Stack gap={1}>
-              {tasks.map((task) => (
-                <TaskRow
-                  key={task.id}
-                  taskId={task.id}
-                  title={task.title}
-                  done={task.done}
-                  onToggle={toggleTask}
-                  onDelete={removeTask}
-                />
-              ))}
+              {tasks.map((task) => {
+                const hasReminder = task.reminderAt !== undefined && !task.done;
+                const overdue = hasReminder && (task.reminderAt ?? 0) <= now;
+                return (
+                  <TaskRow
+                    key={task.id}
+                    taskId={task.id}
+                    title={task.title}
+                    done={task.done}
+                    onToggle={toggleTask}
+                    onDelete={removeTask}
+                    badges={
+                      hasReminder && task.reminderAt !== undefined ? (
+                        <Badge tone={overdue ? 'danger' : 'accent'} size="sm">
+                          {formatReminderLabel(task.reminderAt, { now, clock })}
+                        </Badge>
+                      ) : undefined
+                    }
+                    actions={
+                      !task.done ? (
+                        <TaskReminderPopover
+                          taskTitle={task.title}
+                          value={task.reminderAt}
+                          overdue={overdue}
+                          onChange={(next) => setTaskReminder(task.id, next)}
+                        />
+                      ) : undefined
+                    }
+                  />
+                );
+              })}
             </Stack>
           )}
         </Stack>

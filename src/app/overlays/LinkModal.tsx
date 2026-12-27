@@ -8,9 +8,11 @@ import {
   Modal,
   SegmentedControl,
   Stack,
+  Text,
+  type LinkTileIcon,
   type LucideIconName,
 } from '@/components';
-import { isLikelyUrl, normalizeUrl } from '@/lib/url';
+import { getFaviconUrl, isLikelyUrl, normalizeUrl } from '@/lib/url';
 import { useLinksStore, type QuickLink } from '@/stores/links.store';
 
 const ICON_CHOICES: LucideIconName[] = [
@@ -35,15 +37,20 @@ export interface LinkModalProps {
 }
 
 /**
- * Add/Edit QuickLink modal with URL validation and Lucide/Emoji icon picker.
+ * Add/Edit QuickLink modal with URL validation and Website favicon / Lucide / Emoji icon picker.
  */
 export function LinkModal({ open, onOpenChange, editingLink }: LinkModalProps) {
   const { addLink, updateLink } = useLinksStore();
   const [name, setName] = useState(editingLink?.name ?? '');
   const [url, setUrl] = useState(editingLink?.url ?? '');
-  const [iconKind, setIconKind] = useState<'lucide' | 'emoji'>(editingLink?.icon.kind ?? 'lucide');
+  const [iconKind, setIconKind] = useState<LinkTileIcon['kind']>(
+    editingLink?.icon.kind ?? 'favicon',
+  );
   const [iconValue, setIconValue] = useState(editingLink?.icon.value ?? 'globe');
+  const [failedPreviewSrc, setFailedPreviewSrc] = useState<string | null>(null);
   const [error, setError] = useState('');
+
+  const faviconPreview = isLikelyUrl(url) ? getFaviconUrl(url) : null;
 
   const handleSave = (event: React.FormEvent) => {
     event.preventDefault();
@@ -119,16 +126,53 @@ export function LinkModal({ open, onOpenChange, editingLink }: LinkModalProps) {
                     aria-label="Icon type"
                     value={iconKind}
                     onChange={(val) => {
-                      const next = val as 'lucide' | 'emoji';
+                      const next = val as LinkTileIcon['kind'];
                       setIconKind(next);
-                      setIconValue(next === 'emoji' ? '⚡' : 'globe');
+                      if (next === 'emoji' && !iconValue.trim()) {
+                        setIconValue('⚡');
+                      } else if (next === 'lucide' && !ICON_CHOICES.includes(iconValue as LucideIconName)) {
+                        setIconValue('globe');
+                      }
                     }}
                   >
+                    <SegmentedControl.Item value="favicon">Website</SegmentedControl.Item>
                     <SegmentedControl.Item value="lucide">Icon</SegmentedControl.Item>
                     <SegmentedControl.Item value="emoji">Emoji</SegmentedControl.Item>
                   </SegmentedControl.Root>
 
-                  {iconKind === 'lucide' ? (
+                  {iconKind === 'favicon' ? (
+                    <Stack direction="row" gap={2} align="center">
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: 32,
+                          height: 32,
+                          borderRadius: 6,
+                          border: '1px solid var(--border, #2a2f3a)',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {faviconPreview && failedPreviewSrc !== faviconPreview ? (
+                          <img
+                            src={faviconPreview}
+                            alt=""
+                            width={18}
+                            height={18}
+                            referrerPolicy="no-referrer"
+                            onError={() => setFailedPreviewSrc(faviconPreview)}
+                          />
+                        ) : (
+                          <Icon name="globe" size={16} />
+                        )}
+                      </span>
+                      <Text size="xs" tone="muted">
+                        Uses the site&apos;s own favicon (/favicon.ico) automatically. Falls back to
+                        a letter or icon if unavailable.
+                      </Text>
+                    </Stack>
+                  ) : iconKind === 'lucide' ? (
                     <Grid columns={6} gap={2}>
                       {ICON_CHOICES.map((iconName) => (
                         <Button

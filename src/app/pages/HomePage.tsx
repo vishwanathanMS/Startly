@@ -12,15 +12,16 @@ import {
   type WidgetGridItem,
 } from '@/components';
 import { useHotkeys } from '@/hooks/useHotkeys';
+import { useTaskReminders } from '@/hooks/useTaskReminders';
 import { localStorageAdapter } from '@/lib/storage';
 import { WIDGET_REGISTRY } from '@/widgets/registry';
 import { QuickLinksWidget } from '@/widgets/QuickLinksWidget';
 import { QuickTasksWidget } from '@/widgets/QuickTasksWidget';
-import { WorldClockWidget } from '@/widgets/WorldClockWidget';
 import { ScratchpadWidget } from '@/widgets/ScratchpadWidget';
 import { TodaySummaryWidget } from '@/widgets/TodaySummaryWidget';
 import { useSettingsStore, type WidgetId } from '@/stores/settings.store';
-import type { QuickLink } from '@/stores/links.store';
+import { useLinksStore, type QuickLink } from '@/stores/links.store';
+import { useTasksStore } from '@/stores/tasks.store';
 import { AppHeader } from '../components/AppHeader';
 import { GreetingSection } from '../components/GreetingSection';
 import { SearchSection } from '../components/SearchSection';
@@ -37,6 +38,8 @@ import styles from './HomePage.module.scss';
  */
 export function HomePage() {
   const settings = useSettingsStore();
+  const linkCount = useLinksStore((s) => s.links.length);
+  const taskCount = useTasksStore((s) => s.tasks.length);
   const { toggleTheme } = useTheme();
   const toast = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -54,6 +57,7 @@ export function HomePage() {
   const [storageBannerDismissed, setStorageBannerDismissed] = useState(false);
 
   const tour = useHomeTourController();
+  useTaskReminders();
 
   // Handle "Used in Startly" highlight deep-link without cancelling the clear timer
   useEffect(() => {
@@ -156,7 +160,10 @@ export function HomePage() {
         const isHighlighted = highlightedId === cfg.id;
 
         let node: React.ReactNode = null;
+        let weight = meta?.weight ?? 1;
         if (cfg.id === 'links') {
+          const rows = Math.max(1, Math.ceil((linkCount + 1) / 3));
+          weight = 0.76 + rows * 0.58;
           node = (
             <QuickLinksWidget
               onAddLink={openAddLink}
@@ -165,22 +172,23 @@ export function HomePage() {
             />
           );
         } else if (cfg.id === 'tasks') {
+          weight = 1.55 + taskCount * 0.45;
           node = <QuickTasksWidget inputRef={taskInputRef} highlighted={isHighlighted} />;
-        } else if (cfg.id === 'worldClock') {
-          node = <WorldClockWidget highlighted={isHighlighted} />;
         } else if (cfg.id === 'today') {
+          weight = 3.3;
           node = <TodaySummaryWidget highlighted={isHighlighted} />;
         } else if (cfg.id === 'scratchpad') {
+          weight = 2.15;
           node = <ScratchpadWidget highlighted={isHighlighted} />;
         }
 
         return {
           id: cfg.id,
-          weight: meta?.weight ?? 1,
+          weight,
           node: <ErrorBoundary resetKeys={[cfg.id]}>{node}</ErrorBoundary>,
         };
       });
-  }, [highlightedId, settings.widgets]);
+  }, [highlightedId, linkCount, settings.widgets, taskCount]);
 
   const hasAnySection = settings.sections.greeting || settings.sections.search;
   const storageDegraded = localStorageAdapter.isDegraded() && !storageBannerDismissed;

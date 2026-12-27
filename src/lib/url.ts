@@ -73,7 +73,7 @@ export function resolveSearchUrl(input: string, defaultEngine: SearchEngineId = 
 }
 
 /**
- * Extracts a clean hostname label from a URL for LinkTile subtitles.
+ * Extracts a clean hostname label from a URL for subtitles and display labels.
  */
 export function getDomainLabel(rawUrl: string): string {
   try {
@@ -81,5 +81,19 @@ export function getDomainLabel(rawUrl: string): string {
     return url.hostname.replace(/^www\./, '');
   } catch {
     return rawUrl;
+  }
+}
+
+/**
+ * Builds a direct same-origin `/favicon.ico` URL without relying on third-party services.
+ */
+export function getFaviconUrl(rawUrl: string): string | null {
+  if (!rawUrl.trim()) return null;
+  try {
+    const url = new URL(normalizeUrl(rawUrl));
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+    return `${url.origin}/favicon.ico`;
+  } catch {
+    return null;
   }
 }

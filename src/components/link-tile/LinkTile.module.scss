@@ -34,7 +34,7 @@
     justify-content: center;
     gap: $space-2;
     width: 100%;
-    min-height: 62px;
+    min-height: 58px;
     padding: $space-3;
     border: $border-width dashed $border-strong;
     border-radius: $radius-sm;
@@ -89,27 +89,19 @@
     font-weight: 600;
   }
 
-  .copy {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    gap: 2px;
+  .favicon {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    object-fit: contain;
   }
 
   .name {
+    min-width: 0;
     font-family: $font-sans;
     font-size: $text-sm;
     font-weight: 600;
     color: $text;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .domain {
-    font-family: $font-mono;
-    font-size: $text-xs;
-    color: $text-muted;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

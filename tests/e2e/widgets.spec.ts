@@ -19,9 +19,8 @@ async function seedOnboarded(page: import('@playwright/test').Page) {
           widgets: [
             { id: 'links', visible: true, order: 0 },
             { id: 'tasks', visible: true, order: 1 },
-            { id: 'worldClock', visible: true, order: 2 },
-            { id: 'today', visible: true, order: 3 },
-            { id: 'scratchpad', visible: true, order: 4 },
+            { id: 'today', visible: true, order: 2 },
+            { id: 'scratchpad', visible: true, order: 3 },
           ],
           sections: { greeting: true, search: true, clockPill: true },
           onboardingComplete: true,
@@ -73,18 +72,25 @@ test.describe('Home widgets CRUD & persistence', () => {
     await expect(modal).toBeHidden();
 
     await expect(page.getByRole('link', { name: /MDN Test/ })).toBeVisible();
+    await expect(page.getByText('developer.mozilla.org')).toBeHidden();
   });
 
-  test('adds a city inside World clock Popover using nested Select portal', async ({ page }) => {
-    await page.getByRole('button', { name: 'Add city' }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+  test('sets and clears a reminder on a task via popover', async ({ page }) => {
+    await page.getByRole('button', { name: 'Set reminder for Audit Lighthouse performance' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Task reminder' });
+    await expect(dialog).toBeVisible();
 
-    await page.getByRole('button', { name: 'Select city timezone' }).click();
-    await page.getByPlaceholder('Search IANA zone…').fill('Berlin');
-    await page.getByRole('option', { name: /Berlin/i }).click();
+    await dialog.getByRole('button', { name: 'In 1h' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.getByRole('button', { name: 'Edit reminder for Audit Lighthouse performance' }),
+    ).toBeVisible();
 
-    await expect(page.getByText('4/4')).toBeVisible();
-    await expect(page.getByText('BER', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Edit reminder for Audit Lighthouse performance' }).click();
+    await page.getByRole('dialog', { name: 'Task reminder' }).getByRole('button', { name: 'Clear', exact: true }).click();
+    await expect(
+      page.getByRole('button', { name: 'Set reminder for Audit Lighthouse performance' }),
+    ).toBeVisible();
   });
 
   test('autosaves Scratchpad and starts/pauses/resets Today focus timer', async ({ page }) => {

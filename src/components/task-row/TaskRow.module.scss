@@ -47,6 +47,10 @@
       opacity: 1;
     }
 
+    @media (hover: none) {
+      opacity: 1;
+    }
+
     @include reduced-motion {
       transition: none;
     }

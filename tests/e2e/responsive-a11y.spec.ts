@@ -26,9 +26,8 @@ async function seedOnboarded(page: import('@playwright/test').Page, theme: 'ligh
           widgets: [
             { id: 'links', visible: true, order: 0 },
             { id: 'tasks', visible: true, order: 1 },
-            { id: 'worldClock', visible: true, order: 2 },
-            { id: 'today', visible: true, order: 3 },
-            { id: 'scratchpad', visible: true, order: 4 },
+            { id: 'today', visible: true, order: 2 },
+            { id: 'scratchpad', visible: true, order: 3 },
           ],
           sections: { greeting: true, search: true, clockPill: true },
           onboardingComplete: true,

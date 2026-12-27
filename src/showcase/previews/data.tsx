@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  ClockTile,
   CodeBlock,
   Grid,
   Kbd,
@@ -44,7 +43,7 @@ export const dataPreviews: Record<string, ComponentPreviewEntry> = {
         <LinkTile
           name="GitHub"
           url="https://github.com"
-          icon={{ kind: 'lucide', value: 'code' }}
+          icon={{ kind: 'favicon', value: 'code' }}
         />
         <LinkTile
           name="Linear"
@@ -62,10 +61,10 @@ export const dataPreviews: Record<string, ComponentPreviewEntry> = {
     code: `<LinkTile
   name="GitHub"
   url="https://github.com"
-  icon={{ kind: 'lucide', value: 'code' }}
+  icon={{ kind: 'favicon', value: 'code' }}
 />`,
     a11y: [
-      'Avoids external favicon requests for privacy and instant local rendering.',
+      'Loads direct same-origin `/favicon.ico` first with bundled icon/letter fallback and no third-party service.',
       'Menu slot reveals on hover, focus-within, and always on touch (`@media (hover: none)`).',
     ],
   },
@@ -79,16 +78,6 @@ export const dataPreviews: Record<string, ComponentPreviewEntry> = {
   onDelete={removeTask}
 />`,
     a11y: ['Checkbox toggle and delete icon-only button are independently focusable and labeled.'],
-  },
-  'clock-tile': {
-    render: () => (
-      <Stack gap={2} style={{ maxWidth: 320 }}>
-        <ClockTile label="NYC" offset="New York" time="10:42 AM" onRemove={() => undefined} />
-        <ClockTile label="TYO" offset="Tokyo" time="11:42 PM" />
-      </Stack>
-    ),
-    code: `<ClockTile label="NYC" offset="New York" time="10:42 AM" onRemove={remove} />`,
-    a11y: ['Tabular numerals align timestamps vertically while remove buttons carry city-specific `aria-label`s.'],
   },
   'code-block': {
     render: () => (

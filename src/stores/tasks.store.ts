@@ -15,13 +15,19 @@ export interface Task {
   createdAt: number;
   /** Indicates completion epoch timestamp used by TodaySummary. */
   completedAt?: number;
+  /** Indicates optional reminder epoch timestamp in milliseconds. */
+  reminderAt?: number;
+  /** Indicates epoch timestamp when the reminder notification was dispatched. */
+  remindedAt?: number;
 }
 
 interface TasksState {
   tasks: Task[];
   lastCleared: Task[];
-  addTask: (title: string) => Task;
+  addTask: (title: string, reminderAt?: number) => Task;
   toggleTask: (id: string, done: boolean) => void;
+  setTaskReminder: (id: string, reminderAt: number | undefined) => void;
+  markTaskReminded: (id: string, remindedAt: number) => void;
   removeTask: (id: string) => void;
   clearCompleted: () => number;
   restoreCleared: () => void;
@@ -42,13 +48,14 @@ export const useTasksStore = create<TasksState>()(
     (set, get) => ({
       tasks: DEFAULT_TASKS,
       lastCleared: [],
-      addTask: (title) => {
+      addTask: (title, reminderAt) => {
         const clean = title.trim();
         const entry: Task = {
           id: `task-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           title: clean,
           done: false,
           createdAt: Date.now(),
+          ...(reminderAt !== undefined ? { reminderAt } : {}),
         };
         set((state) => ({ tasks: [entry, ...state.tasks] }));
         emitEvent('tasks:added', { id: entry.id, title: entry.title });
@@ -59,6 +66,16 @@ export const useTasksStore = create<TasksState>()(
           tasks: state.tasks.map((t) =>
             t.id === id ? { ...t, done, completedAt: done ? Date.now() : undefined } : t,
           ),
+        })),
+      setTaskReminder: (id, reminderAt) =>
+        set((state) => ({
+          tasks: state.tasks.map((t) =>
+            t.id === id ? { ...t, reminderAt, remindedAt: undefined } : t,
+          ),
+        })),
+      markTaskReminded: (id, remindedAt) =>
+        set((state) => ({
+          tasks: state.tasks.map((t) => (t.id === id ? { ...t, remindedAt } : t)),
         })),
       removeTask: (id) =>
         set((state) => ({
