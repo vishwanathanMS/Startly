@@ -241,7 +241,7 @@ export function HomePage() {
       ) : null}
 
       <SettingsDrawer
-        key={settingsOpen ? settingsTab : 'closed'}
+        key={settingsOpen ? `settings-${settingsTab}` : 'settings-closed'}
         open={settingsOpen}
         onOpenChange={setSettingsOpen}
         defaultTab={settingsTab}
@@ -249,7 +249,7 @@ export function HomePage() {
       />
 
       <AppCommandPalette
-        key={paletteOpen ? 'open' : 'closed'}
+        key={paletteOpen ? 'palette-open' : 'palette-closed'}
         open={paletteOpen}
         onOpenChange={setPaletteOpen}
         onOpenSettings={openSettings}

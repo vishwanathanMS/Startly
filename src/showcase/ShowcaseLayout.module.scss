@@ -167,7 +167,9 @@
   }
 
   .tocLink {
-    padding: $space-1 0;
+    padding: $space-1 $space-2;
+    margin-inline: calc(#{$space-2} * -1);
+    border-radius: $radius-xs;
     border: 0;
     background: transparent;
     color: $text-muted;
@@ -193,6 +195,10 @@
     border-radius: $card-radius;
     overflow: hidden;
     background-color: $bg-card;
+
+    > :last-child {
+      border-radius: 0;
+    }
   }
 
   .previewToolbar {

@@ -53,6 +53,25 @@ describe('Select', () => {
     expect(trigger).toHaveFocus();
   });
 
+  it('renders custom label children inside Select.Value before the listbox is opened', () => {
+    renderWithProviders(
+      <Select.Root defaultValue="google">
+        <Select.Trigger aria-label="Engine">
+          <Select.Value>Google</Select.Value>
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Positioner>
+            <Select.Content>
+              <Select.Item value="google">Google</Select.Item>
+            </Select.Content>
+          </Select.Positioner>
+        </Select.Portal>
+      </Select.Root>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Engine' })).toHaveTextContent('Google');
+  });
+
   it('passes axe in light and dark themes', async () => {
     const ui = (
       <Select.Root defaultValue="google">

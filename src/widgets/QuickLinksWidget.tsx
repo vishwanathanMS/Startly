@@ -53,7 +53,7 @@ export function QuickLinksWidget({ onAddLink, onEditLink, highlighted }: QuickLi
             }
           />
         ) : (
-          <Grid columns={2} gap={2}>
+          <Grid columns="auto-fit" minItemWidth="165px" gap={2}>
             {links.map((link) => (
               <ContextMenu.Root key={link.id}>
                 <ContextMenu.Trigger asChild>

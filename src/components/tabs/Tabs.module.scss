@@ -19,6 +19,11 @@
     &[data-orientation='horizontal'] {
       flex-direction: row;
       overflow-x: auto;
+      scroll-padding-inline: 4px;
+
+      &::-webkit-scrollbar {
+        height: 4px;
+      }
     }
 
     &[data-orientation='vertical'] {
@@ -28,8 +33,21 @@
 
     &[data-variant='underline'] {
       &[data-orientation='horizontal'] {
-        border-bottom: $border-width solid $border;
+        // Expand clip box by 4px so the 2px outline + 2px offset is unclipped on all sides
+        padding: 4px;
+        margin: -4px;
+        background-image: linear-gradient($border, $border);
+        background-repeat: no-repeat;
+        background-size: calc(100% - 8px) $border-width;
+        background-position: bottom 4px left 4px;
         gap: $space-4;
+
+        // Keep 4px trailing scroll clearance on the last tab when overflowing horizontally
+        &::after {
+          content: '';
+          flex: 0 0 4px;
+          margin-left: calc(#{$space-4} * -1);
+        }
       }
       &[data-orientation='vertical'] {
         border-right: $border-width solid $border;
@@ -50,6 +68,7 @@
     position: relative;
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     gap: $space-2;
     border: $border-width solid transparent;
     background: transparent;
@@ -82,7 +101,6 @@
       border-radius: $radius-xs;
 
       &[data-orientation='horizontal'] {
-        margin-bottom: -1px;
         border-bottom: 2px solid transparent;
 
         &[data-state='active'] {
@@ -105,6 +123,10 @@
       height: 28px;
       padding-inline: $space-3;
       border-radius: calc(#{$radius-sm} - 2px);
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
 
       &[data-state='active'] {
         background-color: $bg-card;

@@ -15,6 +15,8 @@ import { createPortal } from 'react-dom';
 import { cn } from '@/lib/cn';
 import { mergeRefs } from '@/lib/mergeRefs';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { useScrollLock } from '@/hooks/useScrollLock';
+import { isTopOverlay, pushOverlay, removeOverlay } from '@/lib/overlayStack';
 import { Button, type ButtonBaseProps } from '@/components/button';
 import type { ExtendedSize } from '@/types/common';
 import styles from './Modal.module.scss';
@@ -79,14 +81,15 @@ function ModalRoot({
   );
 
   useFocusTrap(contentRef, isOpen, { initialFocusRef, restoreFocus: true });
+  useScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const overlayId = Symbol('modal');
+    pushOverlay(overlayId);
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (closeOnEsc && event.key === 'Escape') {
+      if (closeOnEsc && event.key === 'Escape' && isTopOverlay(overlayId)) {
         event.preventDefault();
         setOpen(false);
       }
@@ -94,7 +97,7 @@ function ModalRoot({
     document.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      removeOverlay(overlayId);
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [closeOnEsc, isOpen, setOpen]);

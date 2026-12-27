@@ -39,6 +39,15 @@ export interface SettingsDrawerProps {
   onReplayTour: () => void;
 }
 
+const ENGINE_LABELS: Record<SearchEngineId, string> = {
+  google: 'Google',
+  duckduckgo: 'DuckDuckGo',
+  github: 'GitHub',
+  perplexity: 'Perplexity',
+  bing: 'Bing',
+  youtube: 'YouTube',
+};
+
 const SHORTCUTS = [
   { keys: ['Ctrl', 'K'], action: 'Open command palette' },
   { keys: ['/'], action: 'Focus search input' },
@@ -285,7 +294,7 @@ export function SettingsDrawer({
                         onChange={(val) => settings.update({ defaultEngine: val as SearchEngineId })}
                       >
                         <Select.Trigger>
-                          <Select.Value />
+                          <Select.Value>{ENGINE_LABELS[settings.defaultEngine]}</Select.Value>
                         </Select.Trigger>
                         <Select.Portal>
                           <Select.Positioner>
