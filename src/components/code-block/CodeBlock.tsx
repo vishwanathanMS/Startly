@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import styles from './CodeBlock.module.scss';
@@ -33,12 +34,8 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
     }, [copied]);
 
     const handleCopy = async () => {
-      try {
-        await navigator.clipboard?.writeText(code);
-        setCopied(true);
-      } catch {
-        setCopied(false);
-      }
+      const ok = await copyTextToClipboard(code);
+      setCopied(ok);
     };
 
     return (
