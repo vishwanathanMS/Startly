@@ -172,7 +172,15 @@ Barrel-exported from `src/components/index.ts`. All interactive primitives use `
 
 ---
 
-## 10. Reference Docs
+## 10. GitHub PR & CLI Rules (Windows PowerShell)
+
+- **Always use `--body-file`** (never inline multiline `--body "..."` or `--body $var`) when calling `gh` / `gh.cmd` for PRs, issues, or comments. On Windows, `.cmd` wrappers truncate multiline arguments at the first newline, leaving only the heading.
+- After creating or editing a PR, **verify the rendered body** with `gh pr view <number> --json body` to confirm nothing was truncated.
+- Always fetch `origin/master` and create a fresh feature branch before opening a PR (do not reuse an already-merged branch).
+
+---
+
+## 11. Reference Docs
 
 - `requirement/startly.md` — Product & technical specification
 - `requirement/architecture.md` — System & folder architecture
