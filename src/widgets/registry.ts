@@ -38,6 +38,18 @@ export const WIDGET_REGISTRY: WidgetDefinition[] = [
     description: 'Auto-saved monospace note pad.',
     weight: 1.5,
   },
+  {
+    id: 'habits',
+    title: 'Daily habits',
+    description: 'Simple daily checklist that resets every morning.',
+    weight: 2,
+  },
+  {
+    id: 'snippets',
+    title: 'Snippets vault',
+    description: 'Searchable reusable text snippets with one-click copy.',
+    weight: 2.2,
+  },
 ];
 
 export const PAGE_SECTIONS_META = [

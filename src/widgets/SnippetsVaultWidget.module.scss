@@ -1,0 +1,124 @@
+@use '../styles/index' as *;
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.headerMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+}
+
+.tagPill {
+  appearance: none;
+  border: $border-width solid $border;
+  background-color: $bg-subtle;
+  color: $text-muted;
+  border-radius: $radius-pill;
+  padding: 2px $space-2;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  line-height: $leading-normal;
+  cursor: pointer;
+  transition:
+    background-color $duration-fast $ease-out,
+    border-color $duration-fast $ease-out,
+    color $duration-fast $ease-out;
+
+  &:hover {
+    background-color: $bg-hover;
+    color: $text;
+  }
+
+  &[data-active='true'] {
+    background-color: $accent-subtle;
+    border-color: $accent;
+    color: $accent;
+  }
+
+  @include focus-ring;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-2;
+  border: $border-width solid $border;
+  border-radius: $radius-sm;
+  background-color: $bg-subtle;
+  transition: border-color $duration-fast $ease-out;
+
+  &:hover {
+    border-color: $border-strong;
+  }
+}
+
+.itemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.itemTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  min-width: 0;
+  flex: 1;
+}
+
+.itemTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  flex-shrink: 0;
+}
+
+.previewBtn {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  width: 100%;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  line-height: $leading-normal;
+  color: $text-muted;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &[data-expanded='true'] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+
+  @include focus-ring;
+}

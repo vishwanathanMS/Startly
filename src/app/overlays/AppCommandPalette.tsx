@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CommandPalette, Icon, useTheme } from '@/components';
+import { CommandPalette, Icon, useTheme, useToast } from '@/components';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { useLinksStore } from '@/stores/links.store';
+import { useSnippetsStore } from '@/stores/snippets.store';
 import { useTasksStore } from '@/stores/tasks.store';
 import { useSettingsStore } from '@/stores/settings.store';
 import { componentDocs } from '@/showcase/registry';
@@ -24,13 +26,18 @@ export function AppCommandPalette({
 }: AppCommandPaletteProps) {
   const navigate = useNavigate();
   const { toggleTheme } = useTheme();
+  const toast = useToast();
   const links = useLinksStore((s) => s.links);
+  const snippets = useSnippetsStore((s) => s.snippets);
   const addTask = useTasksStore((s) => s.addTask);
   const tasksVisible = useSettingsStore(
     (s) => s.widgets.find((w) => w.id === 'tasks')?.visible ?? true,
   );
   const linksVisible = useSettingsStore(
     (s) => s.widgets.find((w) => w.id === 'links')?.visible ?? true,
+  );
+  const snippetsVisible = useSettingsStore(
+    (s) => s.widgets.find((w) => w.id === 'snippets')?.visible ?? true,
   );
   const openInNewTab = useSettingsStore((s) => s.openInNewTab);
   const [query, setQuery] = useState('');
@@ -94,6 +101,34 @@ export function AppCommandPalette({
               Take the tour
             </CommandPalette.Item>
           </CommandPalette.Group>
+
+          {snippetsVisible && snippets.length > 0 ? (
+            <CommandPalette.Group heading="Snippets">
+              {snippets.map((snippet) => (
+                <CommandPalette.Item
+                  key={snippet.id}
+                  value={`snippet-${snippet.id}`}
+                  keywords={[snippet.title, snippet.tag ?? '', snippet.content]}
+                  icon={<Icon name="copy" size={14} />}
+                  onSelect={() => {
+                    void copyTextToClipboard(snippet.content).then((ok) => {
+                      if (ok) {
+                        toast.show({ title: `Copied ${snippet.title}`, tone: 'success' });
+                      } else {
+                        toast.show({
+                          title: 'Copy failed',
+                          description: 'Clipboard permission was denied.',
+                          tone: 'danger',
+                        });
+                      }
+                    });
+                  }}
+                >
+                  {snippet.title}
+                </CommandPalette.Item>
+              ))}
+            </CommandPalette.Group>
+          ) : null}
 
           {linksVisible && links.length > 0 ? (
             <CommandPalette.Group heading="Quick links">
