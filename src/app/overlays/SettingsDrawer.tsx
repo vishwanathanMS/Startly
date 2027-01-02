@@ -26,6 +26,8 @@ import { PAGE_SECTIONS_META, WIDGET_REGISTRY } from '@/widgets/registry';
 import { useSettingsStore, type WidgetId } from '@/stores/settings.store';
 import { useLinksStore } from '@/stores/links.store';
 import { useTasksStore } from '@/stores/tasks.store';
+import { useHabitsStore, type Habit } from '@/stores/habits.store';
+import { useSnippetsStore, type Snippet } from '@/stores/snippets.store';
 import { useScratchpadStore } from '@/stores/scratchpad.store';
 import { useFocusStore } from '@/stores/focus.store';
 import type { SearchEngineId } from '@/lib/url';
@@ -68,6 +70,8 @@ export function SettingsDrawer({
   const settings = useSettingsStore();
   const linksStore = useLinksStore();
   const tasksStore = useTasksStore();
+  const habitsStore = useHabitsStore();
+  const snippetsStore = useSnippetsStore();
   const scratchpadStore = useScratchpadStore();
   const focusStore = useFocusStore();
   const { mode, setMode } = useTheme();
@@ -89,7 +93,7 @@ export function SettingsDrawer({
   const handleExport = () => {
     const payload = {
       app: 'startly',
-      schemaVersion: 2,
+      schemaVersion: 3,
       exportedAt: new Date().toISOString(),
       data: {
         settings: {
@@ -106,6 +110,8 @@ export function SettingsDrawer({
         },
         links: linksStore.links,
         tasks: tasksStore.tasks,
+        habits: habitsStore.habits,
+        snippets: snippetsStore.snippets,
         scratchpad: { text: scratchpadStore.text, updatedAt: scratchpadStore.updatedAt },
       },
     };
@@ -129,6 +135,8 @@ export function SettingsDrawer({
           settings?: Record<string, unknown>;
           links?: unknown[];
           tasks?: unknown[];
+          habits?: unknown[];
+          snippets?: unknown[];
           scratchpad?: { text?: string };
         };
       };
@@ -167,7 +175,14 @@ export function SettingsDrawer({
           patch.focusMinutes = rawSettings.focusMinutes;
         }
         if (Array.isArray(rawSettings.widgets)) {
-          const validIds = new Set<WidgetId>(['links', 'tasks', 'today', 'scratchpad']);
+          const validIds = new Set<WidgetId>([
+            'links',
+            'tasks',
+            'today',
+            'scratchpad',
+            'habits',
+            'snippets',
+          ]);
           patch.widgets = (rawSettings.widgets as typeof settings.widgets).filter((w) =>
             validIds.has(w.id),
           );
@@ -198,6 +213,27 @@ export function SettingsDrawer({
       if (Array.isArray(parsed.data.tasks)) {
         tasksStore.replaceAll(parsed.data.tasks as typeof tasksStore.tasks);
       }
+      if (Array.isArray(parsed.data.habits)) {
+        const validHabits = parsed.data.habits.filter(
+          (item): item is Habit =>
+            Boolean(item) &&
+            typeof item === 'object' &&
+            typeof (item as Habit).id === 'string' &&
+            typeof (item as Habit).title === 'string',
+        );
+        habitsStore.replaceAll(validHabits);
+      }
+      if (Array.isArray(parsed.data.snippets)) {
+        const validSnippets = parsed.data.snippets.filter(
+          (item): item is Snippet =>
+            Boolean(item) &&
+            typeof item === 'object' &&
+            typeof (item as Snippet).id === 'string' &&
+            typeof (item as Snippet).title === 'string' &&
+            typeof (item as Snippet).content === 'string',
+        );
+        snippetsStore.replaceAll(validSnippets);
+      }
       if (typeof parsed.data.scratchpad?.text === 'string') {
         scratchpadStore.setText(parsed.data.scratchpad.text);
       }
@@ -214,6 +250,8 @@ export function SettingsDrawer({
     settings.resetAll();
     linksStore.seedDefaults();
     tasksStore.seedDefaults();
+    habitsStore.seedDefaults();
+    snippetsStore.seedDefaults();
     scratchpadStore.reset();
     focusStore.resetAll();
     setConfirmResetOpen(false);

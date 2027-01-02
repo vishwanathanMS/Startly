@@ -15,12 +15,16 @@ import { useHotkeys } from '@/hooks/useHotkeys';
 import { useTaskReminders } from '@/hooks/useTaskReminders';
 import { localStorageAdapter } from '@/lib/storage';
 import { WIDGET_REGISTRY } from '@/widgets/registry';
+import { DailyHabitsWidget } from '@/widgets/DailyHabitsWidget';
 import { QuickLinksWidget } from '@/widgets/QuickLinksWidget';
 import { QuickTasksWidget } from '@/widgets/QuickTasksWidget';
 import { ScratchpadWidget } from '@/widgets/ScratchpadWidget';
+import { SnippetsVaultWidget } from '@/widgets/SnippetsVaultWidget';
 import { TodaySummaryWidget } from '@/widgets/TodaySummaryWidget';
 import { useSettingsStore, type WidgetId } from '@/stores/settings.store';
+import { useHabitsStore } from '@/stores/habits.store';
 import { useLinksStore, type QuickLink } from '@/stores/links.store';
+import { useSnippetsStore } from '@/stores/snippets.store';
 import { useTasksStore } from '@/stores/tasks.store';
 import { AppHeader } from '../components/AppHeader';
 import { GreetingSection } from '../components/GreetingSection';
@@ -40,6 +44,8 @@ export function HomePage() {
   const settings = useSettingsStore();
   const linkCount = useLinksStore((s) => s.links.length);
   const taskCount = useTasksStore((s) => s.tasks.length);
+  const habitCount = useHabitsStore((s) => s.habits.length);
+  const snippetCount = useSnippetsStore((s) => s.snippets.length);
   const { toggleTheme } = useTheme();
   const toast = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -180,6 +186,12 @@ export function HomePage() {
         } else if (cfg.id === 'scratchpad') {
           weight = 2.15;
           node = <ScratchpadWidget highlighted={isHighlighted} />;
+        } else if (cfg.id === 'habits') {
+          weight = 1.35 + habitCount * 0.42;
+          node = <DailyHabitsWidget highlighted={isHighlighted} />;
+        } else if (cfg.id === 'snippets') {
+          weight = 1.35 + Math.min(snippetCount, 6) * 0.55;
+          node = <SnippetsVaultWidget highlighted={isHighlighted} />;
         }
 
         return {
@@ -188,7 +200,7 @@ export function HomePage() {
           node: <ErrorBoundary resetKeys={[cfg.id]}>{node}</ErrorBoundary>,
         };
       });
-  }, [highlightedId, linkCount, settings.widgets, taskCount]);
+  }, [habitCount, highlightedId, linkCount, settings.widgets, snippetCount, taskCount]);
 
   const hasAnySection = settings.sections.greeting || settings.sections.search;
   const storageDegraded = localStorageAdapter.isDegraded() && !storageBannerDismissed;

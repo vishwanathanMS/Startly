@@ -1,0 +1,36 @@
+@use '../styles/index' as *;
+
+.addInputWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  padding: $space-1 $space-2;
+  border-radius: $radius-sm;
+  transition: background-color $duration-fast $ease-out;
+
+  &:hover {
+    background-color: $bg-hover;
+  }
+}
+
+.checkWrap {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.menuBtn {
+  flex-shrink: 0;
+}

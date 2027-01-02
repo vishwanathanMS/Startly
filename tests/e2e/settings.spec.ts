@@ -67,9 +67,16 @@ test.describe('Settings drawer (all 6 tabs)', () => {
     await drawer.getByRole('tab', { name: 'About' }).click();
     await expect(drawer.getByRole('button', { name: 'Replay tour' })).toBeVisible();
 
-    // Widgets: turn all 4 widgets off -> empty state -> reset via confirmation Modal
+    // Widgets: turn all 6 widgets off -> empty state -> reset via confirmation Modal
     await drawer.getByRole('tab', { name: 'Widgets' }).click();
-    for (const label of ['Quick links', 'Quick tasks', 'Today summary', 'Scratchpad']) {
+    for (const label of [
+      'Quick links',
+      'Quick tasks',
+      'Today summary',
+      'Scratchpad',
+      'Daily habits',
+      'Snippets vault',
+    ]) {
       await drawer.getByRole('switch', { name: new RegExp(label) }).click();
     }
     await drawer.getByRole('button', { name: 'Close settings' }).click();

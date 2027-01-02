@@ -12,7 +12,7 @@ test.describe('First-run wizard & Tour', () => {
     await expect(page.getByRole('heading', { name: 'Welcome to Startly' })).toBeVisible();
     await page.getByLabel('Your name').fill('Elena');
     await page.getByRole('radio', { name: 'Dark' }).click();
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
 
     // Step 2: Widget picker
     await expect(page.getByRole('heading', { name: 'Choose your widgets' })).toBeVisible();

@@ -43,7 +43,7 @@ test.describe('Home widgets CRUD & persistence', () => {
     const taskInput = page.getByLabel('Add a task');
 
     // Empty submit shows inline validation error
-    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    await page.locator('#widget-tasks').getByRole('button', { name: 'Add', exact: true }).click();
     await expect(page.getByText('Enter a task title')).toBeVisible();
 
     // Add a real task
@@ -57,7 +57,7 @@ test.describe('Home widgets CRUD & persistence', () => {
     await expect(page.getByText('Ship Playwright E2E')).toBeHidden();
 
     // Undo restores cleared task
-    await page.getByRole('button', { name: 'Undo' }).click();
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
     await expect(page.getByText('Ship Playwright E2E')).toBeVisible();
   });
 
@@ -104,10 +104,10 @@ test.describe('Home widgets CRUD & persistence', () => {
     // Focus timer lifecycle
     await page.getByRole('button', { name: 'Start' }).click();
     await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Reset' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Reset', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Pause' }).click();
     await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible();
-    await page.getByRole('button', { name: 'Reset' }).click();
+    await page.getByRole('button', { name: 'Reset', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
   });
 });

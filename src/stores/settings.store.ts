@@ -5,7 +5,7 @@ import type { SearchEngineId } from '@/lib/url';
 import type { ThemeMode } from '@/hooks/useTheme';
 
 /** Indicates supported home widget card identifiers. */
-export type WidgetId = 'links' | 'tasks' | 'today' | 'scratchpad';
+export type WidgetId = 'links' | 'tasks' | 'today' | 'scratchpad' | 'habits' | 'snippets';
 
 /** Indicates per-widget visibility and ordering configuration. */
 export interface WidgetConfig {
@@ -45,7 +45,7 @@ export interface SettingsState {
   density: 'comfortable' | 'compact';
   /** Indicates default focus timer duration in minutes. */
   focusMinutes: 15 | 25 | 50;
-  /** Indicates visibility and ordering for all 4 widget cards. */
+  /** Indicates visibility and ordering for all 6 widget cards. */
   widgets: WidgetConfig[];
   /** Indicates visibility for optional page sections. */
   sections: SectionVisibility;
@@ -70,6 +70,8 @@ export const DEFAULT_WIDGETS: WidgetConfig[] = [
   { id: 'tasks', visible: true, order: 1 },
   { id: 'today', visible: true, order: 2 },
   { id: 'scratchpad', visible: true, order: 3 },
+  { id: 'habits', visible: true, order: 4 },
+  { id: 'snippets', visible: true, order: 5 },
 ];
 
 export const DEFAULT_SECTIONS: SectionVisibility = {
@@ -129,19 +131,32 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: 'startly:v2:settings',
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => startlyStateStorage),
       migrate: (persistedState: unknown) => {
         if (!persistedState || typeof persistedState !== 'object') return persistedState as SettingsState;
         const state = persistedState as Partial<SettingsState>;
         if (Array.isArray(state.widgets)) {
-          const validIds = new Set<WidgetId>(['links', 'tasks', 'today', 'scratchpad']);
+          const validIds = new Set<WidgetId>([
+            'links',
+            'tasks',
+            'today',
+            'scratchpad',
+            'habits',
+            'snippets',
+          ]);
           const filtered = state.widgets
             .filter((w): w is WidgetConfig => Boolean(w) && validIds.has(w.id))
             .map((w, idx) => ({ ...w, order: idx }));
+          const present = new Set(filtered.map((w) => w.id));
+          const missing = DEFAULT_WIDGETS.filter((w) => !present.has(w.id)).map((w, idx) => ({
+            ...w,
+            order: filtered.length + idx,
+          }));
+          const merged = [...filtered, ...missing];
           return {
             ...state,
-            widgets: filtered.length > 0 ? filtered : DEFAULT_WIDGETS.map((w) => ({ ...w })),
+            widgets: merged.length > 0 ? merged : DEFAULT_WIDGETS.map((w) => ({ ...w })),
           } as SettingsState;
         }
         return persistedState as SettingsState;

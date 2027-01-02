@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Meta, SearchInput, SegmentedControl, Stack } from '@/components';
+import { SearchInput, Stack } from '@/components';
 import { resolveSearchUrl, type SearchEngineId } from '@/lib/url';
 import { useSettingsStore } from '@/stores/settings.store';
 
@@ -17,22 +17,17 @@ const ENGINE_LABELS: { id: SearchEngineId; label: string }[] = [
 ];
 
 /**
- * Multi-engine search block supporting URL detection, `!bang` shortcuts, and `/` focus.
+ * Search block supporting default engine (from Settings), URL detection, `!bang` shortcuts, and `/` focus.
  */
 export function SearchSection({ inputRef }: SearchSectionProps) {
   const defaultEngine = useSettingsStore((s) => s.defaultEngine);
   const openInNewTab = useSettingsStore((s) => s.openInNewTab);
-  const updateSettings = useSettingsStore((s) => s.update);
   const [query, setQuery] = useState('');
 
   const activeEngine = ENGINE_LABELS.some((e) => e.id === defaultEngine)
     ? defaultEngine
     : 'google';
   const activeLabel = ENGINE_LABELS.find((e) => e.id === activeEngine)?.label ?? 'Google';
-  const visibleEngines =
-    activeEngine === 'bing' || activeEngine === 'youtube'
-      ? [...ENGINE_LABELS.slice(0, 4), ENGINE_LABELS.find((e) => e.id === activeEngine)!]
-      : ENGINE_LABELS.slice(0, 4);
 
   const runSearch = () => {
     const targetUrl = resolveSearchUrl(query, activeEngine);
@@ -49,22 +44,6 @@ export function SearchSection({ inputRef }: SearchSectionProps) {
 
   return (
     <Stack gap={3} id="section-search" data-tour="search-block">
-      <Stack direction="row" justify="between" align="center" wrap gap={2}>
-        <SegmentedControl.Root
-          size="sm"
-          aria-label="Search engine"
-          value={activeEngine}
-          onChange={(val) => updateSettings({ defaultEngine: val as SearchEngineId })}
-        >
-          {visibleEngines.map((engine) => (
-            <SegmentedControl.Item key={engine.id} value={engine.id}>
-              {engine.label}
-            </SegmentedControl.Item>
-          ))}
-        </SegmentedControl.Root>
-        <Meta>Press / to focus</Meta>
-      </Stack>
-
       <form
         onSubmit={(event) => {
           event.preventDefault();
